@@ -1,0 +1,8 @@
+# Tested versions (Python 3.11). Add your provider SDK when you wire llm.py, e.g. anthropic.
+matplotlib==3.11.2
+numpy==2.4.6
+pandas==3.1.1
+pydantic==2.14.4
+scikit-learn==1.9.1
+shap==0.51.0
+xgboost==3.2.0
