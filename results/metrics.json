@@ -1,0 +1,976 @@
+{
+  "data": {
+    "source": "UCI Drug Review (Drugs.com)",
+    "target": "rating <= 4",
+    "n_rows": 2000,
+    "n_train": 1600,
+    "n_holdout": 400,
+    "holdout_positives": 106,
+    "pos_rate": 0.266,
+    "date_from": "2008-02-25",
+    "date_to": "2017-12-10"
+  },
+  "profile": {
+    "hypotheses": [
+      {
+        "statement": "Longer, more detailed reviews skew negative because patients who have bad experiences write more about side effects and failed treatments.",
+        "how_to_test": "Compute review word count and compare low_rating rate across length deciles; run a point-biserial correlation and a logistic regression of low_rating on log length."
+      },
+      {
+        "statement": "Some drugs are consistently rated low, so drug-level context (target rate from other reviews of the same drug) predicts low ratings beyond the review text.",
+        "how_to_test": "Compute out-of-fold mean low_rating per drugName (with smoothing) and check its AUC on held-out rows; compare with a text-only model."
+      },
+      {
+        "statement": "Conditions differ in baseline satisfaction (for example birth control and acne lower, HIV and migraine higher), so condition frequency and identity carry signal.",
+        "how_to_test": "Group by condition, compute low_rating rate with confidence intervals, and run a chi-square test of independence for the top 20 conditions."
+      },
+      {
+        "statement": "Rating behaviour drifts over time: the mix of drugs and reviewer expectations change, so the low-rating rate differs by year.",
+        "how_to_test": "Plot low_rating rate by year of date with bootstrap intervals; fit a logistic regression on date fraction and test whether the trend survives controlling for drugName."
+      },
+      {
+        "statement": "Reviews that mention prior treatments, switching or stopping (tried, switched, quit) signal dissatisfaction and are more often low-rated.",
+        "how_to_test": "Count switching/stopping keywords with a regex and compare the low_rating rate for zero versus one or more mentions with a two-proportion z-test."
+      },
+      {
+        "statement": "Emphatic writing (exclamation marks, capital letters) occurs at both extremes but is more frequent in strongly negative reviews.",
+        "how_to_test": "Compute uppercase ratio and exclamation count, then compare their distributions by class with Mann-Whitney U and check non-linear effects with a gradient boosted model."
+      }
+    ],
+    "features": [
+      {
+        "name": "review_word_count",
+        "rationale": "Review length is a structural signal that bag-of-words models do not capture; negative experiences tend to be longer.",
+        "code": "def feature(df):\n    return df['review'].fillna('').str.split().str.len().astype(float)"
+      },
+      {
+        "name": "uppercase_ratio",
+        "rationale": "Share of capital letters captures shouting and emphasis, common in angry reviews.",
+        "code": "def feature(df):\n    s = df['review'].fillna('')\n    return (s.str.count(r'[A-Z]') / (s.str.len() + 1)).astype(float)"
+      },
+      {
+        "name": "exclamation_count",
+        "rationale": "Exclamation marks measure emotional intensity independent of vocabulary.",
+        "code": "def feature(df):\n    return df['review'].fillna('').str.count('!').astype(float)"
+      },
+      {
+        "name": "drug_review_count",
+        "rationale": "Drug-level popularity: heavily reviewed drugs (common contraceptives, antibiotics) have different rating distributions than rare ones.",
+        "code": "def feature(df):\n    return df.groupby('drugName')['review'].transform('size').astype(float)"
+      },
+      {
+        "name": "condition_frequency",
+        "rationale": "Share of dataset reviews belonging to the same condition (missing treated as its own group) gives condition-level context.",
+        "code": "def feature(df):\n    c = df['condition'].fillna('NA')\n    return c.map(c.value_counts(normalize=True)).astype(float)"
+      },
+      {
+        "name": "length_vs_drug_mean",
+        "rationale": "Review length relative to the average for that drug separates unusually detailed reviews from typical ones for the same drug.",
+        "code": "def feature(df):\n    w = df['review'].fillna('').str.split().str.len().astype(float)\n    return (w - w.groupby(df['drugName']).transform('mean')).astype(float)"
+      },
+      {
+        "name": "date_fraction_year",
+        "rationale": "Continuous time captures drift in rating behaviour and drug mix across years.",
+        "code": "def feature(df):\n    d = df['date']\n    return (d.dt.year + d.dt.dayofyear / 366.0).astype(float)"
+      },
+      {
+        "name": "switching_mentions",
+        "rationale": "Counts of words about trying, switching, stopping or quitting treatments indicate prior failure or discontinuation.",
+        "code": "def feature(df):\n    s = df['review'].fillna('').str.lower()\n    return s.str.count(r'\\b(?:tried|switched|stopped|quit|discontinu\\w*|instead|other pills?)\\b').astype(float)"
+      }
+    ]
+  },
+  "kappa": {
+    "n_labeled": 60,
+    "unreliable": [],
+    "sentiment": {
+      "kappa": 0.885,
+      "ci": [
+        0.76,
+        0.972
+      ],
+      "agreement": 0.933,
+      "n": 60,
+      "reliable": true
+    },
+    "effectiveness": {
+      "kappa": 0.825,
+      "ci": [
+        0.698,
+        0.94
+      ],
+      "agreement": 0.883,
+      "n": 60,
+      "reliable": true
+    },
+    "severity": {
+      "kappa": 0.814,
+      "ci": [
+        0.689,
+        0.925
+      ],
+      "agreement": 0.867,
+      "n": 60,
+      "reliable": true
+    },
+    "discontinued": {
+      "kappa": 0.952,
+      "ci": [
+        0.839,
+        1.0
+      ],
+      "agreement": 0.983,
+      "n": 60,
+      "reliable": true
+    }
+  },
+  "trends": {
+    "window": {
+      "recent_from": "2016-12-10",
+      "recent_to": "2017-12-10",
+      "n_recent": 397,
+      "n_before": 1603
+    },
+    "topics": [
+      {
+        "topic": 0,
+        "name": "Birth control pill experiences",
+        "description": "Women describing their experiences starting and taking contraceptive pills or the NuvaRing, including effects on periods, acne, mood, weight and sex drive.",
+        "n": 178,
+        "share_recent": 0.0831,
+        "share_before": 0.0905,
+        "n_recent": 33,
+        "z": -0.46,
+        "emerging": false
+      },
+      {
+        "topic": 1,
+        "name": "Insomnia and sleep medications",
+        "description": "Reviews about medications taken at night or affecting sleep, such as Ambien and Seroquel, along with stimulant and ADHD drugs and their effects on falling asleep and insomnia.",
+        "n": 126,
+        "share_recent": 0.0227,
+        "share_before": 0.073,
+        "n_recent": 9,
+        "z": -3.69,
+        "emerging": false
+      },
+      {
+        "topic": 2,
+        "name": "Chronic pain and opioids",
+        "description": "Patients with chronic, nerve and spinal pain discussing opioid and nerve-pain medications like tramadol, Norco, methadone and Lyrica and how well they relieve pain.",
+        "n": 166,
+        "share_recent": 0.0579,
+        "share_before": 0.0892,
+        "n_recent": 23,
+        "z": -2.02,
+        "emerging": false
+      },
+      {
+        "topic": 3,
+        "name": "Monistat yeast infection burning",
+        "description": "Women reporting severe burning and itching from Monistat and generic creams used to treat vaginal yeast infections.",
+        "n": 108,
+        "share_recent": 0.0831,
+        "share_before": 0.0468,
+        "n_recent": 33,
+        "z": 2.87,
+        "emerging": true
+      },
+      {
+        "topic": 4,
+        "name": "Gastrointestinal and systemic side effects",
+        "description": "Reviews of drugs, often antibiotics, that caused nausea, diarrhea, stomach pain, headache and dizziness severe enough that patients stopped taking them.",
+        "n": 148,
+        "share_recent": 0.1058,
+        "share_before": 0.0661,
+        "n_recent": 42,
+        "z": 2.7,
+        "emerging": true
+      },
+      {
+        "topic": 5,
+        "name": "Mixed chronic condition medications",
+        "description": "A heterogeneous group of long-term medication reviews covering migraines, nerve pain, blood pressure, heart rhythm, blood thinners and injections, with patients describing years of use and side effects.",
+        "n": 253,
+        "share_recent": 0.0957,
+        "share_before": 0.1341,
+        "n_recent": 38,
+        "z": -2.06,
+        "emerging": false
+      },
+      {
+        "topic": 6,
+        "name": "Acne treatments and skincare",
+        "description": "Patients describing using prescription acne treatments such as Epiduo, Retin-A and antibiotics from dermatologists and how their skin responded.",
+        "n": 137,
+        "share_recent": 0.068,
+        "share_before": 0.0686,
+        "n_recent": 27,
+        "z": -0.04,
+        "emerging": false
+      },
+      {
+        "topic": 7,
+        "name": "Praise for effective medications",
+        "description": "Short positive reviews saying a medication worked well or changed their life for conditions such as IBS, migraines, interstitial cystitis and excessive sweating.",
+        "n": 129,
+        "share_recent": 0.0378,
+        "share_before": 0.0711,
+        "n_recent": 15,
+        "z": -2.42,
+        "emerging": false
+      },
+      {
+        "topic": 8,
+        "name": "SSRIs for anxiety and depression",
+        "description": "Patients discussing starting and taking antidepressants like Zoloft, Celexa, Lexapro, Paxil and Prozac for anxiety, panic attacks and depression, and how they changed their lives.",
+        "n": 227,
+        "share_recent": 0.1259,
+        "share_before": 0.1104,
+        "n_recent": 50,
+        "z": 0.87,
+        "emerging": false
+      },
+      {
+        "topic": 9,
+        "name": "Antibiotics for infections",
+        "description": "Reviews of antibiotic courses for infections such as UTI, bronchitis, strep and ear infections, covering whether they worked, timing, and side effects like diarrhea.",
+        "n": 187,
+        "share_recent": 0.1184,
+        "share_before": 0.0873,
+        "n_recent": 47,
+        "z": 1.9,
+        "emerging": false
+      },
+      {
+        "topic": 10,
+        "name": "Birth control bleeding and mood",
+        "description": "Reviews of contraceptive pills over the first few months, focusing on spotting, heavy bleeding, cramps, irregular periods, mood changes and other side effects.",
+        "n": 186,
+        "share_recent": 0.1033,
+        "share_before": 0.0905,
+        "n_recent": 41,
+        "z": 0.79,
+        "emerging": false
+      },
+      {
+        "topic": 11,
+        "name": "Weight loss medications",
+        "description": "Patients reporting weight lost, appetite suppression and side effects while taking drugs like Contrave, Saxenda, Belviq and Adipex.",
+        "n": 155,
+        "share_recent": 0.0982,
+        "share_before": 0.0724,
+        "n_recent": 39,
+        "z": 1.73,
+        "emerging": false
+      }
+    ]
+  },
+  "framings": {
+    "full_text": {
+      "ladder": [
+        {
+          "rung": "tabular",
+          "cv_auc": 0.6781,
+          "cv_auc_std": 0.0468,
+          "cv_pr_auc": 0.4551,
+          "cv_pr_auc_std": 0.0798,
+          "holdout_auc": 0.6792,
+          "holdout_pr_auc": 0.466,
+          "n_features": 82,
+          "holdout_auc_ci": [
+            0.6153,
+            0.734
+          ],
+          "holdout_pr_auc_ci": [
+            0.379,
+            0.5594
+          ]
+        },
+        {
+          "rung": "tfidf",
+          "cv_auc": 0.7752,
+          "cv_auc_std": 0.0242,
+          "cv_pr_auc": 0.5712,
+          "cv_pr_auc_std": 0.0648,
+          "holdout_auc": 0.8024,
+          "holdout_pr_auc": 0.6487,
+          "n_features": 3082,
+          "holdout_auc_ci": [
+            0.7465,
+            0.8533
+          ],
+          "holdout_pr_auc_ci": [
+            0.5537,
+            0.7424
+          ],
+          "delta_auc": {
+            "point": 0.1233,
+            "ci": [
+              0.0646,
+              0.1865
+            ],
+            "p_gt_0": 1.0
+          },
+          "delta_pr_auc": {
+            "point": 0.1828,
+            "ci": [
+              0.0954,
+              0.265
+            ],
+            "p_gt_0": 1.0
+          },
+          "verdict": "lift"
+        },
+        {
+          "rung": "embeddings",
+          "cv_auc": 0.9192,
+          "cv_auc_std": 0.0189,
+          "cv_pr_auc": 0.8148,
+          "cv_pr_auc_std": 0.0229,
+          "holdout_auc": 0.9017,
+          "holdout_pr_auc": 0.7872,
+          "n_features": 3146,
+          "holdout_auc_ci": [
+            0.8693,
+            0.9321
+          ],
+          "holdout_pr_auc_ci": [
+            0.7163,
+            0.8518
+          ],
+          "delta_auc": {
+            "point": 0.0993,
+            "ci": [
+              0.0582,
+              0.1426
+            ],
+            "p_gt_0": 1.0
+          },
+          "delta_pr_auc": {
+            "point": 0.1385,
+            "ci": [
+              0.0633,
+              0.2066
+            ],
+            "p_gt_0": 1.0
+          },
+          "verdict": "lift",
+          "est_tokens": 217022,
+          "est_usd": null,
+          "tokens_per_0.01_auc": 21855.0,
+          "usd_per_0.01_auc": null
+        },
+        {
+          "rung": "llm_fields",
+          "cv_auc": 0.969,
+          "cv_auc_std": 0.0035,
+          "cv_pr_auc": 0.8992,
+          "cv_pr_auc_std": 0.014,
+          "holdout_auc": 0.9613,
+          "holdout_pr_auc": 0.8958,
+          "n_features": 3167,
+          "holdout_auc_ci": [
+            0.9443,
+            0.9761
+          ],
+          "holdout_pr_auc_ci": [
+            0.8446,
+            0.94
+          ],
+          "delta_auc": {
+            "point": 0.0595,
+            "ci": [
+              0.037,
+              0.0866
+            ],
+            "p_gt_0": 1.0
+          },
+          "delta_pr_auc": {
+            "point": 0.1085,
+            "ci": [
+              0.0614,
+              0.1598
+            ],
+            "p_gt_0": 1.0
+          },
+          "verdict": "lift",
+          "est_tokens": 335548,
+          "est_usd": null,
+          "tokens_per_0.01_auc": 56395.0,
+          "usd_per_0.01_auc": null
+        },
+        {
+          "rung": "llm_proposed",
+          "cv_auc": 0.9697,
+          "cv_auc_std": 0.0033,
+          "cv_pr_auc": 0.9044,
+          "cv_pr_auc_std": 0.0123,
+          "holdout_auc": 0.9624,
+          "holdout_pr_auc": 0.9007,
+          "n_features": 3170,
+          "holdout_auc_ci": [
+            0.9467,
+            0.9766
+          ],
+          "holdout_pr_auc_ci": [
+            0.8514,
+            0.942
+          ],
+          "delta_auc": {
+            "point": 0.0012,
+            "ci": [
+              -0.0025,
+              0.0048
+            ],
+            "p_gt_0": 0.709
+          },
+          "delta_pr_auc": {
+            "point": 0.0049,
+            "ci": [
+              -0.009,
+              0.0185
+            ],
+            "p_gt_0": 0.732
+          },
+          "verdict": "no detectable lift",
+          "est_tokens": 2742,
+          "est_usd": null,
+          "tokens_per_0.01_auc": 22850.0,
+          "usd_per_0.01_auc": null
+        }
+      ],
+      "proposed_features": {
+        "kept": [
+          "prop:review_word_count",
+          "prop:length_vs_drug_mean",
+          "prop:switching_mentions"
+        ],
+        "log": [
+          {
+            "name": "review_word_count",
+            "rationale": "Review length is a structural signal that bag-of-words models do not capture; negative experiences tend to be longer.",
+            "code": "def feature(df):\n    return df['review'].fillna('').str.split().str.len().astype(float)",
+            "status": "kept",
+            "cv_auc_with": 0.9692,
+            "cv_lift": 0.0002
+          },
+          {
+            "name": "uppercase_ratio",
+            "rationale": "Share of capital letters captures shouting and emphasis, common in angry reviews.",
+            "code": "def feature(df):\n    s = df['review'].fillna('')\n    return (s.str.count(r'[A-Z]') / (s.str.len() + 1)).astype(float)",
+            "status": "dropped",
+            "cv_auc_with": 0.9685,
+            "cv_lift": -0.0007
+          },
+          {
+            "name": "exclamation_count",
+            "rationale": "Exclamation marks measure emotional intensity independent of vocabulary.",
+            "code": "def feature(df):\n    return df['review'].fillna('').str.count('!').astype(float)",
+            "status": "dropped",
+            "cv_auc_with": 0.9685,
+            "cv_lift": -0.0007
+          },
+          {
+            "name": "drug_review_count",
+            "rationale": "Drug-level popularity: heavily reviewed drugs (common contraceptives, antibiotics) have different rating distributions than rare ones.",
+            "code": "def feature(df):\n    return df.groupby('drugName')['review'].transform('size').astype(float)",
+            "status": "dropped",
+            "cv_auc_with": 0.9691,
+            "cv_lift": -0.0001
+          },
+          {
+            "name": "condition_frequency",
+            "rationale": "Share of dataset reviews belonging to the same condition (missing treated as its own group) gives condition-level context.",
+            "code": "def feature(df):\n    c = df['condition'].fillna('NA')\n    return c.map(c.value_counts(normalize=True)).astype(float)",
+            "status": "dropped",
+            "cv_auc_with": 0.9683,
+            "cv_lift": -0.0009
+          },
+          {
+            "name": "length_vs_drug_mean",
+            "rationale": "Review length relative to the average for that drug separates unusually detailed reviews from typical ones for the same drug.",
+            "code": "def feature(df):\n    w = df['review'].fillna('').str.split().str.len().astype(float)\n    return (w - w.groupby(df['drugName']).transform('mean')).astype(float)",
+            "status": "kept",
+            "cv_auc_with": 0.9695,
+            "cv_lift": 0.0003
+          },
+          {
+            "name": "date_fraction_year",
+            "rationale": "Continuous time captures drift in rating behaviour and drug mix across years.",
+            "code": "def feature(df):\n    d = df['date']\n    return (d.dt.year + d.dt.dayofyear / 366.0).astype(float)",
+            "status": "dropped",
+            "cv_auc_with": 0.9689,
+            "cv_lift": -0.0006
+          },
+          {
+            "name": "switching_mentions",
+            "rationale": "Counts of words about trying, switching, stopping or quitting treatments indicate prior failure or discontinuation.",
+            "code": "def feature(df):\n    s = df['review'].fillna('').str.lower()\n    return s.str.count(r'\\b(?:tried|switched|stopped|quit|discontinu\\w*|instead|other pills?)\\b').astype(float)",
+            "status": "kept",
+            "cv_auc_with": 0.9697,
+            "cv_lift": 0.0002
+          }
+        ]
+      },
+      "extraction_missing_rows": 0
+    },
+    "first_25_words": {
+      "ladder": [
+        {
+          "rung": "tabular",
+          "cv_auc": 0.6781,
+          "cv_auc_std": 0.0468,
+          "cv_pr_auc": 0.4551,
+          "cv_pr_auc_std": 0.0798,
+          "holdout_auc": 0.6792,
+          "holdout_pr_auc": 0.466,
+          "n_features": 82,
+          "holdout_auc_ci": [
+            0.6153,
+            0.734
+          ],
+          "holdout_pr_auc_ci": [
+            0.379,
+            0.5594
+          ]
+        },
+        {
+          "rung": "tfidf",
+          "cv_auc": 0.7021,
+          "cv_auc_std": 0.0323,
+          "cv_pr_auc": 0.4646,
+          "cv_pr_auc_std": 0.0504,
+          "holdout_auc": 0.7445,
+          "holdout_pr_auc": 0.5354,
+          "n_features": 1557,
+          "holdout_auc_ci": [
+            0.69,
+            0.7988
+          ],
+          "holdout_pr_auc_ci": [
+            0.4409,
+            0.6293
+          ],
+          "delta_auc": {
+            "point": 0.0653,
+            "ci": [
+              0.0185,
+              0.1152
+            ],
+            "p_gt_0": 0.997
+          },
+          "delta_pr_auc": {
+            "point": 0.0694,
+            "ci": [
+              -0.0029,
+              0.1365
+            ],
+            "p_gt_0": 0.968
+          },
+          "verdict": "lift"
+        },
+        {
+          "rung": "embeddings",
+          "cv_auc": 0.8018,
+          "cv_auc_std": 0.0186,
+          "cv_pr_auc": 0.621,
+          "cv_pr_auc_std": 0.0445,
+          "holdout_auc": 0.8457,
+          "holdout_pr_auc": 0.7,
+          "n_features": 1621,
+          "holdout_auc_ci": [
+            0.8031,
+            0.892
+          ],
+          "holdout_pr_auc_ci": [
+            0.6138,
+            0.7789
+          ],
+          "delta_auc": {
+            "point": 0.1012,
+            "ci": [
+              0.046,
+              0.1614
+            ],
+            "p_gt_0": 1.0
+          },
+          "delta_pr_auc": {
+            "point": 0.1646,
+            "ci": [
+              0.0789,
+              0.2458
+            ],
+            "p_gt_0": 1.0
+          },
+          "verdict": "lift",
+          "est_tokens": 61873,
+          "est_usd": null,
+          "tokens_per_0.01_auc": 6114.0,
+          "usd_per_0.01_auc": null
+        },
+        {
+          "rung": "llm_fields",
+          "cv_auc": 0.8691,
+          "cv_auc_std": 0.0105,
+          "cv_pr_auc": 0.6917,
+          "cv_pr_auc_std": 0.0279,
+          "holdout_auc": 0.8916,
+          "holdout_pr_auc": 0.782,
+          "n_features": 1642,
+          "holdout_auc_ci": [
+            0.8532,
+            0.927
+          ],
+          "holdout_pr_auc_ci": [
+            0.7056,
+            0.8529
+          ],
+          "delta_auc": {
+            "point": 0.046,
+            "ci": [
+              0.0155,
+              0.0733
+            ],
+            "p_gt_0": 0.999
+          },
+          "delta_pr_auc": {
+            "point": 0.0821,
+            "ci": [
+              0.0304,
+              0.1366
+            ],
+            "p_gt_0": 0.999
+          },
+          "verdict": "lift",
+          "est_tokens": 151080,
+          "est_usd": null,
+          "tokens_per_0.01_auc": 32843.0,
+          "usd_per_0.01_auc": null
+        },
+        {
+          "rung": "llm_proposed",
+          "cv_auc": 0.8691,
+          "cv_auc_std": 0.0105,
+          "cv_pr_auc": 0.6917,
+          "cv_pr_auc_std": 0.0279,
+          "holdout_auc": 0.8916,
+          "holdout_pr_auc": 0.782,
+          "n_features": 1642,
+          "holdout_auc_ci": [
+            0.8532,
+            0.927
+          ],
+          "holdout_pr_auc_ci": [
+            0.7056,
+            0.8529
+          ],
+          "delta_auc": {
+            "point": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "p_gt_0": 0.0
+          },
+          "delta_pr_auc": {
+            "point": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "p_gt_0": 0.0
+          },
+          "verdict": "no detectable lift",
+          "est_tokens": 2742,
+          "est_usd": null,
+          "tokens_per_0.01_auc": null,
+          "usd_per_0.01_auc": null
+        }
+      ],
+      "proposed_features": {
+        "kept": [],
+        "log": [
+          {
+            "name": "review_word_count",
+            "rationale": "Review length is a structural signal that bag-of-words models do not capture; negative experiences tend to be longer.",
+            "code": "def feature(df):\n    return df['review'].fillna('').str.split().str.len().astype(float)",
+            "status": "dropped",
+            "cv_auc_with": 0.8627,
+            "cv_lift": -0.0064
+          },
+          {
+            "name": "uppercase_ratio",
+            "rationale": "Share of capital letters captures shouting and emphasis, common in angry reviews.",
+            "code": "def feature(df):\n    s = df['review'].fillna('')\n    return (s.str.count(r'[A-Z]') / (s.str.len() + 1)).astype(float)",
+            "status": "dropped",
+            "cv_auc_with": 0.8648,
+            "cv_lift": -0.0043
+          },
+          {
+            "name": "exclamation_count",
+            "rationale": "Exclamation marks measure emotional intensity independent of vocabulary.",
+            "code": "def feature(df):\n    return df['review'].fillna('').str.count('!').astype(float)",
+            "status": "dropped",
+            "cv_auc_with": 0.8626,
+            "cv_lift": -0.0065
+          },
+          {
+            "name": "drug_review_count",
+            "rationale": "Drug-level popularity: heavily reviewed drugs (common contraceptives, antibiotics) have different rating distributions than rare ones.",
+            "code": "def feature(df):\n    return df.groupby('drugName')['review'].transform('size').astype(float)",
+            "status": "dropped",
+            "cv_auc_with": 0.8662,
+            "cv_lift": -0.0029
+          },
+          {
+            "name": "condition_frequency",
+            "rationale": "Share of dataset reviews belonging to the same condition (missing treated as its own group) gives condition-level context.",
+            "code": "def feature(df):\n    c = df['condition'].fillna('NA')\n    return c.map(c.value_counts(normalize=True)).astype(float)",
+            "status": "dropped",
+            "cv_auc_with": 0.8673,
+            "cv_lift": -0.0018
+          },
+          {
+            "name": "length_vs_drug_mean",
+            "rationale": "Review length relative to the average for that drug separates unusually detailed reviews from typical ones for the same drug.",
+            "code": "def feature(df):\n    w = df['review'].fillna('').str.split().str.len().astype(float)\n    return (w - w.groupby(df['drugName']).transform('mean')).astype(float)",
+            "status": "dropped",
+            "cv_auc_with": 0.8645,
+            "cv_lift": -0.0046
+          },
+          {
+            "name": "date_fraction_year",
+            "rationale": "Continuous time captures drift in rating behaviour and drug mix across years.",
+            "code": "def feature(df):\n    d = df['date']\n    return (d.dt.year + d.dt.dayofyear / 366.0).astype(float)",
+            "status": "dropped",
+            "cv_auc_with": 0.8672,
+            "cv_lift": -0.0019
+          },
+          {
+            "name": "switching_mentions",
+            "rationale": "Counts of words about trying, switching, stopping or quitting treatments indicate prior failure or discontinuation.",
+            "code": "def feature(df):\n    s = df['review'].fillna('').str.lower()\n    return s.str.count(r'\\b(?:tried|switched|stopped|quit|discontinu\\w*|instead|other pills?)\\b').astype(float)",
+            "status": "dropped",
+            "cv_auc_with": 0.8632,
+            "cv_lift": -0.0059
+          }
+        ]
+      },
+      "extraction_missing_rows": 0
+    }
+  },
+  "sensitivity_unreliable_fields": {
+    "skipped": "no field below kappa 0.6"
+  },
+  "shap": {
+    "top": [
+      {
+        "feature": "llm:sentiment",
+        "mean_abs_shap": 2.7898
+      },
+      {
+        "feature": "llm:effectiveness",
+        "mean_abs_shap": 0.8154
+      },
+      {
+        "feature": "emb:pc2",
+        "mean_abs_shap": 0.5116
+      },
+      {
+        "feature": "llm:severity",
+        "mean_abs_shap": 0.264
+      },
+      {
+        "feature": "llm:discontinued",
+        "mean_abs_shap": 0.2104
+      },
+      {
+        "feature": "emb:pc26",
+        "mean_abs_shap": 0.2032
+      },
+      {
+        "feature": "emb:pc4",
+        "mean_abs_shap": 0.1937
+      },
+      {
+        "feature": "tab:month",
+        "mean_abs_shap": 0.1554
+      },
+      {
+        "feature": "emb:pc8",
+        "mean_abs_shap": 0.1511
+      },
+      {
+        "feature": "emb:pc3",
+        "mean_abs_shap": 0.1397
+      },
+      {
+        "feature": "emb:pc15",
+        "mean_abs_shap": 0.1336
+      },
+      {
+        "feature": "emb:pc47",
+        "mean_abs_shap": 0.1238
+      },
+      {
+        "feature": "emb:pc62",
+        "mean_abs_shap": 0.1125
+      },
+      {
+        "feature": "emb:pc23",
+        "mean_abs_shap": 0.1111
+      },
+      {
+        "feature": "emb:pc17",
+        "mean_abs_shap": 0.1098
+      },
+      {
+        "feature": "emb:pc51",
+        "mean_abs_shap": 0.1085
+      },
+      {
+        "feature": "tab:year",
+        "mean_abs_shap": 0.1026
+      },
+      {
+        "feature": "emb:pc0",
+        "mean_abs_shap": 0.1012
+      },
+      {
+        "feature": "emb:pc25",
+        "mean_abs_shap": 0.0996
+      },
+      {
+        "feature": "emb:pc35",
+        "mean_abs_shap": 0.0995
+      }
+    ],
+    "by_block": {
+      "emb": 4.7261,
+      "llm": 4.109,
+      "tfidf": 0.5502,
+      "tab": 0.2625,
+      "prop": 0.1559
+    }
+  },
+  "calibration": {
+    "brier": 0.0751,
+    "bins": [
+      {
+        "predicted": 0.0,
+        "observed": 0.0
+      },
+      {
+        "predicted": 0.001,
+        "observed": 0.0
+      },
+      {
+        "predicted": 0.001,
+        "observed": 0.0
+      },
+      {
+        "predicted": 0.001,
+        "observed": 0.0
+      },
+      {
+        "predicted": 0.003,
+        "observed": 0.0
+      },
+      {
+        "predicted": 0.026,
+        "observed": 0.1
+      },
+      {
+        "predicted": 0.223,
+        "observed": 0.25
+      },
+      {
+        "predicted": 0.779,
+        "observed": 0.575
+      },
+      {
+        "predicted": 0.946,
+        "observed": 0.75
+      },
+      {
+        "predicted": 0.99,
+        "observed": 0.975
+      }
+    ]
+  },
+  "failures_written": 8,
+  "report_check": {
+    "stray_numbers_replaced": 0,
+    "unknown_placeholders": 0
+  },
+  "llm_tokens_by_stage": {
+    "profile": {
+      "est_in_tokens": 1672,
+      "est_out_tokens": 1070,
+      "est_embed_tokens": 0,
+      "est_tokens": 2742,
+      "est_usd": null
+    },
+    "extract.full_text": {
+      "est_in_tokens": 260584,
+      "est_out_tokens": 74964,
+      "est_embed_tokens": 0,
+      "est_tokens": 335548,
+      "est_usd": null
+    },
+    "embed.full_text": {
+      "est_in_tokens": 0,
+      "est_out_tokens": 0,
+      "est_embed_tokens": 217022,
+      "est_tokens": 217022,
+      "est_usd": null
+    },
+    "extract.first_25_words": {
+      "est_in_tokens": 83618,
+      "est_out_tokens": 67462,
+      "est_embed_tokens": 0,
+      "est_tokens": 151080,
+      "est_usd": null
+    },
+    "embed.first_25_words": {
+      "est_in_tokens": 0,
+      "est_out_tokens": 0,
+      "est_embed_tokens": 61873,
+      "est_tokens": 61873,
+      "est_usd": null
+    },
+    "topic_names": {
+      "est_in_tokens": 8800,
+      "est_out_tokens": 656,
+      "est_embed_tokens": 0,
+      "est_tokens": 9456,
+      "est_usd": null
+    },
+    "report": {
+      "est_in_tokens": 1669,
+      "est_out_tokens": 1016,
+      "est_embed_tokens": 0,
+      "est_tokens": 2685,
+      "est_usd": null
+    }
+  },
+  "llm_usage": {
+    "complete_calls": 1,
+    "embed_calls": 0,
+    "cache_hits": 193,
+    "est_in_tokens": 356343,
+    "est_out_tokens": 145168,
+    "est_embed_tokens": 278895,
+    "est_usd": null
+  },
+  "models": {
+    "complete": "Claude Sonnet / Haiku via Claude Code agents (record-and-replay; see bridge.py)",
+    "embed": "BAAI/bge-small-en-v1.5",
+    "answers_by_model": {
+      "haiku": 140,
+      "sonnet": 14
+    }
+  },
+  "runtime_s": 286.2
+}

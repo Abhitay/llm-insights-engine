@@ -3,3 +3,5 @@ __pycache__/
 data/raw/
 results/cache/
 .cache/
+.bridge/pending/
+.bridge/batches/

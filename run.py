@@ -31,6 +31,13 @@ def first_words(s, n):
     return s.str.split().str[:n].str.join(" ")
 
 
+def answer_models():
+    """How many stored LLM answers each model wrote (the bridge records it per answer)."""
+    from collections import Counter
+    from bridge import ANSWERS
+    return dict(Counter(json.loads(f.read_text())["model"] for f in ANSWERS.glob("*.json")))
+
+
 def per_point(cost, delta, digits=0):
     """Estimated tokens (or USD) per +0.01 holdout AUC; None when the rung did not add AUC."""
     return None if cost is None or delta <= 0 else round(cost / (delta * 100), digits)
@@ -42,6 +49,7 @@ def main(n=None, out=ROOT / "results", labels=ROOT / "data" / "labels.csv", log=
     (out / "figures").mkdir(exist_ok=True)
     llm.CACHE_DIR = out / "cache"
     llm.reset_usage()
+    llm.MISSES.clear()
 
     df = data.load(n)
     y = (df.rating <= 4).astype(int).to_numpy()
@@ -50,9 +58,12 @@ def main(n=None, out=ROOT / "results", labels=ROOT / "data" / "labels.csv", log=
 
     log("1/5 profile")
     before = dict(llm.usage)
-    prof = extract.profile(df.drop(columns=["usefulCount"]))
+    try:
+        prof = extract.profile(df.drop(columns=["usefulCount"]))
+        extract.save(prof, out / "profile.json")
+    except llm.Pending:
+        prof = None
     tokens = {"profile": llm.tokens_since(before)}
-    extract.save(prof, out / "profile.json")
 
     log("2/5 extract + embed, per framing")
     views = {}
@@ -73,6 +84,9 @@ def main(n=None, out=ROOT / "results", labels=ROOT / "data" / "labels.csv", log=
     before = dict(llm.usage)
     topic_of, topic_list = trends.topics(df, emb_full)
     tokens["topic_names"] = llm.tokens_since(before)
+    if llm.MISSES:
+        log(f"{len(llm.MISSES)} LLM requests pending: answer them (python bridge.py status), then rerun.")
+        return None
     topic_list, window = trends.emerging(df, topic_of, topic_list)
     trends.plot_share(df, topic_of, topic_list, out / "figures" / "topic_share.png")
 
@@ -119,11 +133,16 @@ def main(n=None, out=ROOT / "results", labels=ROOT / "data" / "labels.csv", log=
     }
     log("5/5 report")
     before = dict(llm.usage)
-    metrics["report_check"] = report.write(metrics, out / "report.md")
+    try:
+        metrics["report_check"] = report.write(metrics, out / "report.md")
+    except llm.Pending:
+        log("1 LLM request pending (the report): answer it, then rerun.")
+        return None
     tokens["report"] = llm.tokens_since(before)
     metrics["llm_tokens_by_stage"] = tokens
     metrics["llm_usage"] = dict(llm.usage) | {"est_usd": llm.usd(llm.usage["est_in_tokens"], llm.usage["est_out_tokens"],
                                                                  llm.usage["est_embed_tokens"])}
+    metrics["models"] = {"complete": llm.COMPLETE_MODEL, "embed": llm.EMBED_MODEL, "answers_by_model": answer_models()}
     metrics["runtime_s"] = round(time.time() - t0, 1)
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2, default=str))
     log(f"done in {metrics['runtime_s']}s; llm usage {metrics['llm_usage']}")

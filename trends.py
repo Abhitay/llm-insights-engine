@@ -45,9 +45,12 @@ def topics(df, emb, k=K):
         idx = np.where(labels == c)[0]
         lift = np.asarray(t[idx].mean(axis=0)).ravel() - overall
         near = idx[np.argsort(-(x[idx] @ km.cluster_centers_[c]))[:8]]
-        named = llm.ask(NAME_PROMPT.format(
-            terms=", ".join(vocab[np.argsort(-lift)[:12]]),
-            examples="\n".join(f"- {r[:300]}" for r in df.review.iloc[near])), schema=TopicName)
+        try:
+            named = llm.ask(NAME_PROMPT.format(
+                terms=", ".join(vocab[np.argsort(-lift)[:12]]),
+                examples="\n".join(f"- {r[:300]}" for r in df.review.iloc[near])), schema=TopicName)
+        except llm.Pending:
+            continue
         out.append({"topic": c, "name": named.name, "description": named.description, "n": len(idx)})
     return labels, out
 

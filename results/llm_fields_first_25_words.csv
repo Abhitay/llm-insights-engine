@@ -1,0 +1,2001 @@
+id,sentiment,effectiveness,side_effects,severity,discontinued
+112,negative,unclear,['spotting'],mild,False
+147,negative,unclear,"['painful periods', 'heavy bleeding']",severe,False
+220,negative,unclear,[],none,True
+315,positive,unclear,[],none,False
+365,negative,unclear,"['cramping', 'spotting', 'heavy bleeding']",moderate,False
+403,mixed,unclear,[],none,False
+479,negative,unclear,['prolonged bleeding'],moderate,False
+620,negative,unclear,['prolonged bleeding'],moderate,False
+676,negative,unclear,"['nausea', 'vomiting']",moderate,True
+744,positive,full,[],none,False
+794,mixed,unclear,[],none,False
+831,mixed,partial,[],none,False
+999,negative,full,[],none,True
+1086,negative,none,[],none,False
+1089,negative,unclear,['severe anxiety attacks'],severe,True
+1090,positive,full,[],none,False
+1159,positive,full,[],none,False
+1191,negative,unclear,['projectile vomiting'],severe,False
+1203,positive,full,[],none,False
+1358,positive,full,[],none,False
+1382,positive,full,[],none,False
+1434,positive,full,['spaced out feeling'],mild,False
+1473,mixed,partial,[],none,False
+1496,mixed,unclear,['stomach pain'],moderate,False
+1523,negative,none,['diarrhea'],moderate,False
+1548,positive,full,[],none,False
+1641,positive,full,[],none,False
+1645,positive,full,[],none,False
+1724,negative,unclear,['facial swelling'],severe,False
+1772,positive,full,[],none,False
+1835,mixed,unclear,[],none,False
+1868,positive,full,[],none,False
+1891,negative,none,[],none,False
+1932,negative,unclear,[],none,False
+1992,negative,unclear,[],none,False
+2020,positive,unclear,[],none,False
+2085,positive,full,['diarrhea'],mild,False
+2097,positive,full,[],none,False
+2112,negative,unclear,['diarrhea'],severe,True
+2147,mixed,unclear,[],none,False
+2150,positive,unclear,[],none,False
+2189,negative,unclear,[],none,False
+2191,mixed,unclear,[],none,False
+2221,mixed,partial,"['diarrhea', 'bloating']",mild,False
+2231,positive,full,[],none,False
+2283,positive,full,[],none,False
+2345,positive,full,[],none,False
+2373,positive,unclear,[],none,False
+2409,mixed,unclear,[],none,False
+2449,positive,full,[],none,False
+2474,mixed,unclear,[],none,False
+2529,positive,full,['spotting'],mild,False
+2553,mixed,unclear,['bleeding'],mild,False
+2707,mixed,unclear,[],none,False
+2725,positive,full,[],none,False
+2776,positive,full,[],none,False
+2790,mixed,partial,[],none,False
+2828,mixed,unclear,[],none,False
+2832,mixed,unclear,[],none,True
+2887,positive,full,[],none,False
+2896,positive,unclear,[],none,False
+2904,negative,unclear,['nausea'],moderate,False
+2929,mixed,unclear,[],none,False
+2978,positive,full,[],none,False
+3005,negative,unclear,[],none,False
+3048,mixed,unclear,[],none,False
+3095,positive,full,[],none,False
+3117,mixed,unclear,[],none,False
+3144,mixed,unclear,[],none,False
+3206,negative,unclear,[],none,False
+3254,negative,unclear,"['headache', 'dizziness', 'stomach pain', 'diarrhea', 'muscle pain', 'tingling in limbs', 'weakness']",severe,True
+3283,negative,none,"['nausea', 'dry heaves', 'vomiting']",severe,False
+3324,negative,none,"['pain in shoulders, arms, neck and legs', 'depressed mood', 'crying spells']",severe,False
+3420,mixed,partial,[],none,False
+3443,positive,full,[],none,False
+3505,negative,unclear,[],none,False
+3509,negative,unclear,"['stomach pain', 'nausea', 'shortness of breath', 'chest pain']",severe,False
+3530,negative,unclear,"['dark urine', 'fatigue', 'nausea']",moderate,False
+3579,mixed,partial,[],none,False
+3594,positive,unclear,[],none,False
+3713,positive,full,[],none,False
+3720,positive,full,[],none,False
+3723,mixed,unclear,[],none,False
+3726,negative,unclear,['spinal headache'],moderate,False
+3748,positive,full,[],none,False
+3763,positive,unclear,[],none,False
+3775,positive,full,[],none,False
+3815,positive,full,[],none,False
+3835,positive,full,[],none,False
+3864,mixed,unclear,[],none,False
+3895,positive,full,[],none,False
+3975,positive,partial,[],none,False
+4023,mixed,full,['weight gain'],moderate,False
+4067,mixed,unclear,[],none,False
+4134,mixed,unclear,[],none,False
+4162,positive,full,[],none,False
+4267,negative,none,"['headache', 'nausea', 'diarrhea', 'dizziness', 'extreme fatigue', 'insomnia']",severe,True
+4298,negative,unclear,['burning'],severe,False
+4492,mixed,partial,[],none,False
+4519,positive,unclear,[],none,False
+4685,mixed,unclear,[],none,False
+4733,negative,unclear,['easy bruising'],mild,False
+4745,positive,full,[],none,False
+4793,positive,full,[],none,False
+4914,positive,full,[],none,False
+5185,mixed,unclear,[],none,False
+5215,negative,none,['headaches'],moderate,True
+5230,positive,full,[],none,False
+5237,mixed,unclear,[],none,False
+5238,positive,full,[],none,False
+5287,negative,unclear,"['weight gain', 'acne', 'mood swings']",moderate,False
+5319,mixed,unclear,[],none,False
+5384,negative,none,['severe pain after injection'],severe,False
+5678,negative,unclear,[],none,True
+5702,mixed,unclear,[],none,False
+5755,positive,full,[],none,False
+5781,negative,none,['blisters'],moderate,True
+5826,mixed,unclear,[],none,False
+5873,positive,partial,[],none,False
+5889,positive,full,[],none,False
+6033,mixed,full,"['slurred speech', 'difficulty speaking']",severe,True
+6132,negative,unclear,[],none,False
+6151,positive,full,['absent periods'],mild,False
+6158,positive,unclear,[],none,False
+6162,positive,unclear,['breast enlargement'],mild,False
+6239,positive,unclear,[],none,False
+6314,positive,partial,[],none,False
+6374,positive,full,[],none,False
+6420,negative,unclear,[],none,False
+6492,mixed,unclear,[],none,False
+6516,positive,full,[],none,False
+6576,mixed,unclear,[],none,False
+6583,mixed,unclear,[],none,False
+6592,negative,none,['drowsiness'],moderate,False
+6681,positive,full,[],none,False
+6844,negative,none,"['injection site swelling', 'muscle pain', 'joint pain', 'nerve pain']",severe,False
+6852,mixed,unclear,[],none,False
+6873,positive,unclear,[],none,False
+6962,positive,unclear,[],none,False
+7033,mixed,unclear,[],none,False
+7049,mixed,unclear,[],none,False
+7053,positive,full,[],none,False
+7148,negative,none,[],none,False
+7207,mixed,unclear,[],none,False
+7235,mixed,unclear,[],none,False
+7255,negative,none,[],none,False
+7328,mixed,unclear,[],none,False
+7333,negative,none,"['itching', 'burning']",severe,False
+7451,negative,none,[],none,False
+7491,negative,partial,['dependence'],moderate,False
+7493,positive,full,[],none,False
+7570,mixed,unclear,[],none,False
+7573,negative,unclear,[],none,True
+7587,negative,none,[],none,False
+7656,mixed,unclear,[],none,False
+7766,positive,full,[],none,False
+7811,positive,full,[],none,False
+7858,positive,full,[],none,False
+7860,positive,full,[],none,False
+7919,positive,full,[],none,False
+8006,positive,full,[],none,False
+8051,positive,full,[],none,False
+8228,mixed,full,"['memory loss', 'unusual behavior while asleep']",severe,False
+8272,positive,full,[],none,False
+8288,positive,full,[],none,False
+8300,positive,unclear,[],none,False
+8312,positive,full,[],none,False
+8350,positive,full,[],none,False
+8472,mixed,unclear,[],none,False
+8556,negative,partial,[],none,False
+8584,mixed,partial,[],none,False
+8605,mixed,full,['unusual experiences'],moderate,False
+8688,positive,full,[],none,False
+8695,mixed,partial,"['vivid dreams', 'waking during the night']",mild,False
+8719,positive,full,[],none,False
+8825,positive,partial,[],none,False
+8858,positive,full,[],none,False
+8915,positive,unclear,[],none,False
+8994,positive,full,[],none,False
+8995,positive,full,[],none,False
+9082,negative,none,"['fever', 'back pain']",severe,True
+9095,negative,none,"['chills', 'fever', 'swollen lymph glands', 'bloating', 'gas']",severe,True
+9127,negative,none,[],none,False
+9149,positive,full,[],none,False
+9251,negative,none,[],none,False
+9271,negative,none,[],none,False
+9303,negative,unclear,"['longer periods', 'bloating']",moderate,False
+9304,positive,unclear,[],none,False
+9345,negative,unclear,['acne'],mild,False
+9361,positive,full,[],none,False
+9397,positive,unclear,[],none,False
+9426,negative,unclear,['depression'],severe,False
+9438,positive,unclear,[],none,False
+9583,negative,unclear,"['bleeding', 'anxiety attacks']",moderate,True
+9635,negative,unclear,[],none,False
+9722,positive,full,[],none,False
+9760,mixed,unclear,[],none,False
+9846,positive,full,[],none,False
+9931,negative,unclear,['acne'],moderate,False
+9964,positive,full,[],none,False
+9972,positive,unclear,[],none,False
+10029,negative,unclear,['long period'],moderate,False
+10055,positive,unclear,['headache'],mild,False
+10060,negative,none,[],none,False
+10164,positive,full,[],none,False
+10190,positive,full,[],none,False
+10212,positive,full,[],none,False
+10237,positive,full,[],none,False
+10250,positive,full,[],none,False
+10287,negative,none,['vision loss'],severe,False
+10340,mixed,partial,[],none,False
+10387,positive,full,[],none,False
+10418,mixed,unclear,[],none,False
+10424,positive,full,[],none,False
+10444,mixed,unclear,[],none,False
+10461,positive,full,[],none,False
+10532,positive,partial,[],none,False
+10538,positive,full,[],none,False
+10545,negative,unclear,['skin breakouts'],moderate,False
+10551,positive,unclear,[],none,False
+10554,mixed,full,[],none,False
+10621,negative,unclear,[],none,False
+10631,mixed,unclear,[],none,False
+10668,mixed,unclear,[],none,False
+10669,positive,full,[],none,False
+10684,positive,partial,[],none,False
+10698,positive,partial,[],none,False
+10818,mixed,unclear,[],none,False
+10822,mixed,unclear,[],none,False
+10880,negative,none,"['nausea', 'food aversion']",severe,False
+10956,positive,unclear,[],none,False
+11031,positive,unclear,[],none,False
+11082,negative,none,['acne'],moderate,False
+11100,negative,none,[],none,False
+11114,mixed,unclear,[],none,False
+11120,mixed,full,['mood swings'],mild,True
+11241,negative,unclear,['severe anxiety'],moderate,True
+11308,positive,full,[],none,False
+11320,positive,full,[],none,False
+11331,negative,none,[],none,False
+11333,positive,full,[],none,False
+11558,negative,unclear,"['abdominal pain', 'gas', 'nausea']",moderate,True
+11587,mixed,partial,[],none,False
+11641,positive,full,[],none,False
+11719,mixed,unclear,[],none,False
+11752,negative,unclear,"['stomach pain', 'belching', 'diarrhea']",moderate,False
+11887,mixed,full,['pain'],mild,True
+11955,negative,unclear,['racing heart'],severe,False
+12108,negative,none,"['muscle pain', 'chest pain']",severe,False
+12177,negative,none,[],none,False
+12262,mixed,partial,[],none,False
+12297,positive,full,"['fatigue', 'lightheadedness']",mild,False
+12306,mixed,unclear,[],none,False
+12333,mixed,unclear,['shakiness'],mild,False
+12412,negative,partial,[],none,False
+12433,positive,full,[],none,False
+12475,positive,full,['irregular periods'],mild,False
+12477,negative,unclear,['irregular periods'],moderate,False
+12484,mixed,unclear,[],none,False
+12623,mixed,unclear,['blurry vision'],moderate,False
+12671,positive,full,[],none,False
+12760,positive,full,[],none,False
+12817,positive,full,[],none,False
+12882,mixed,unclear,[],none,False
+12974,positive,full,[],none,False
+13049,mixed,unclear,[],none,False
+13084,positive,full,[],none,False
+13151,positive,full,[],none,False
+13439,negative,unclear,[],none,False
+13538,positive,full,[],none,False
+13581,positive,full,[],none,False
+13648,positive,full,[],none,False
+13669,negative,unclear,['personality change'],moderate,False
+13698,mixed,unclear,[],none,False
+13760,positive,full,[],none,False
+14069,negative,none,[],none,False
+14078,mixed,unclear,[],none,False
+14088,positive,full,['slowed metabolism'],mild,False
+14149,negative,unclear,['loss of libido'],moderate,False
+14161,positive,unclear,[],none,False
+14285,positive,full,[],none,False
+14348,negative,unclear,['rash'],mild,False
+14356,mixed,unclear,[],none,False
+14429,positive,unclear,[],none,False
+14451,positive,unclear,[],none,False
+14476,positive,full,[],none,False
+14589,mixed,unclear,[],none,False
+14645,mixed,partial,[],none,False
+14873,mixed,unclear,[],none,False
+14908,positive,unclear,[],none,False
+14933,mixed,unclear,[],none,False
+14945,negative,unclear,[],none,True
+14967,negative,unclear,[],none,True
+15000,mixed,unclear,[],none,True
+15034,negative,unclear,['cystic acne'],moderate,False
+15040,negative,unclear,[],none,False
+15057,positive,unclear,['breast tenderness'],mild,False
+15071,negative,unclear,[],none,False
+15106,negative,unclear,"['worsened depression', 'emotional instability']",moderate,False
+15113,positive,full,[],none,False
+15210,mixed,unclear,[],none,False
+15220,negative,none,[],none,False
+15314,negative,unclear,"['headache', 'stomach pain']",moderate,True
+15386,negative,unclear,"['weight gain', 'depression', 'breakthrough bleeding']",severe,True
+15390,positive,full,['breast size change'],mild,False
+15463,positive,full,[],none,False
+15492,mixed,full,['acne'],moderate,False
+15515,negative,unclear,[],none,False
+15577,mixed,unclear,[],none,True
+15689,mixed,unclear,[],none,False
+15690,mixed,full,['decreased libido'],mild,False
+15802,positive,partial,[],none,False
+15834,positive,full,[],none,False
+15851,positive,full,[],none,False
+15874,negative,unclear,"['vomiting', 'mood swings', 'hot flashes', 'weight gain']",severe,False
+15896,negative,none,['mood changes'],severe,True
+15921,mixed,unclear,[],none,False
+15956,mixed,unclear,[],none,False
+16048,negative,unclear,[],none,True
+16149,negative,unclear,"['weight gain', 'migraines', 'abdominal pain', 'mood swings', 'heavy periods', 'cramps']",severe,False
+16198,negative,unclear,"['irritability', 'crying spells']",severe,False
+16236,positive,unclear,[],none,False
+16247,mixed,unclear,[],none,False
+16256,negative,unclear,['absent periods'],mild,True
+16354,mixed,unclear,[],none,False
+16398,mixed,unclear,[],none,False
+16436,mixed,unclear,[],none,False
+16481,negative,none,['worsened acne'],moderate,False
+16492,positive,unclear,['spotting'],mild,False
+16516,positive,full,[],none,False
+16520,mixed,unclear,[],none,False
+16615,negative,full,[],none,True
+16750,positive,unclear,[],none,False
+16793,negative,none,"['body pain', 'headache']",severe,True
+16840,mixed,full,['injection site pain'],mild,False
+17020,positive,full,['frequent bowel movements'],mild,False
+17081,negative,none,"['bloating', 'stomach gurgling']",moderate,False
+17155,positive,partial,[],none,False
+17157,positive,full,[],none,False
+17190,negative,none,['drowsiness'],mild,False
+17249,negative,none,['stroke'],severe,False
+17382,mixed,unclear,[],none,False
+17459,negative,none,['pulmonary embolism'],severe,True
+17462,mixed,unclear,[],none,False
+17468,negative,unclear,"['mood swings', 'breast enlargement', 'bloating', 'weight gain', 'nightmares', 'cravings']",severe,False
+17499,positive,full,[],none,False
+17589,mixed,unclear,['acne'],mild,False
+17616,negative,unclear,[],none,True
+17721,negative,none,"['irritability', 'aggression']",severe,True
+17747,positive,full,[],none,False
+17768,positive,unclear,['decreased libido'],mild,False
+17790,positive,full,[],none,False
+17817,negative,none,['loss of libido'],moderate,False
+17855,positive,full,[],none,False
+17880,positive,unclear,[],none,False
+17927,mixed,unclear,['mood swings'],severe,False
+17949,positive,full,[],none,False
+17978,positive,unclear,[],none,False
+18004,mixed,unclear,[],none,False
+18024,negative,unclear,"['mood swings', 'hair loss', 'low libido']",moderate,False
+18026,mixed,unclear,[],none,False
+18155,negative,unclear,"['cramps', 'spotting']",mild,False
+18182,positive,unclear,[],none,False
+18197,negative,unclear,[],none,False
+18224,positive,unclear,[],none,False
+18269,negative,unclear,"['severe headaches', 'excessive sweating']",severe,False
+18275,negative,none,"['nervousness', 'confusion']",moderate,True
+18296,positive,full,[],none,False
+18308,mixed,unclear,[],none,False
+18324,positive,full,[],none,False
+18338,mixed,partial,['swelling of legs and hands'],severe,True
+18523,negative,none,[],none,False
+18619,mixed,partial,[],none,False
+18631,positive,full,[],none,False
+18686,mixed,full,['headaches'],moderate,False
+18772,positive,full,[],none,False
+18791,negative,none,['dry mouth'],mild,False
+18847,positive,full,[],none,False
+18880,negative,unclear,[],none,False
+18890,positive,full,[],none,False
+18891,mixed,partial,[],none,True
+18957,negative,unclear,[],none,False
+19011,positive,full,[],none,False
+19012,mixed,unclear,[],none,False
+19081,mixed,unclear,[],none,False
+19094,mixed,unclear,[],none,False
+19120,positive,unclear,[],none,False
+19122,positive,full,[],none,False
+19174,mixed,unclear,[],none,False
+19194,negative,unclear,[],none,False
+19201,negative,none,['suicidal thoughts'],severe,False
+19244,mixed,partial,[],none,False
+19381,mixed,partial,"['fatigue', 'dizziness']",mild,False
+19414,negative,partial,[],none,False
+19439,mixed,unclear,[],none,False
+19514,negative,unclear,"['drunk feeling', 'drowsiness']",moderate,False
+19560,mixed,unclear,[],none,False
+19562,positive,full,[],none,False
+19577,mixed,full,['dizziness'],mild,False
+19606,positive,full,[],none,False
+19647,mixed,unclear,[],none,False
+19752,mixed,unclear,[],none,False
+19754,positive,partial,[],none,False
+19779,positive,full,[],none,False
+19810,mixed,partial,[],none,False
+19929,mixed,unclear,[],none,False
+19936,mixed,unclear,[],none,False
+19956,positive,full,[],none,False
+20049,positive,full,[],none,False
+20087,mixed,unclear,[],none,False
+20148,mixed,unclear,[],none,False
+20225,mixed,unclear,[],none,False
+20315,negative,unclear,['headache'],moderate,False
+20332,negative,none,[],none,False
+20336,mixed,unclear,[],none,False
+20360,mixed,unclear,[],none,False
+20391,negative,unclear,"['depression', 'irritability', 'muscle spasms', 'cramps']",severe,False
+20425,mixed,unclear,[],none,False
+20608,positive,full,[],none,False
+20613,negative,unclear,['nausea'],moderate,False
+20646,mixed,unclear,[],none,False
+20648,mixed,unclear,[],none,False
+20662,mixed,partial,[],none,False
+20789,mixed,unclear,[],none,False
+20796,mixed,partial,[],none,False
+20852,negative,none,[],none,False
+20892,mixed,unclear,[],none,False
+20937,positive,full,[],none,False
+20963,mixed,unclear,[],none,False
+20985,mixed,full,[],none,False
+21034,mixed,unclear,[],none,False
+21102,mixed,full,"['fatigue', 'dizziness']",severe,False
+21256,positive,full,[],none,False
+21346,mixed,unclear,[],none,False
+21383,negative,partial,[],none,False
+21415,mixed,partial,['acne flare'],moderate,False
+21429,negative,none,[],none,False
+21439,positive,full,[],none,False
+21507,positive,unclear,[],none,False
+21552,mixed,unclear,[],none,False
+21558,mixed,unclear,[],none,False
+21586,mixed,unclear,[],none,False
+21761,negative,unclear,['insomnia'],moderate,False
+21768,mixed,unclear,[],none,False
+21805,mixed,unclear,[],none,False
+21862,negative,none,[],none,False
+21874,negative,unclear,[],none,False
+21890,positive,full,[],none,False
+21901,negative,unclear,['dizziness'],moderate,False
+21906,positive,full,['bruising'],mild,False
+22075,negative,unclear,"['headache', 'nausea', 'fatigue']",moderate,False
+22096,negative,unclear,['sleep paralysis'],severe,False
+22119,mixed,unclear,[],none,False
+22127,negative,unclear,['withdrawal symptoms'],severe,False
+22138,positive,full,['blurred vision'],mild,False
+22155,mixed,unclear,[],none,False
+22180,mixed,unclear,[],none,False
+22226,mixed,unclear,[],none,False
+22233,mixed,unclear,['sensitive hearing'],mild,False
+22271,positive,partial,[],none,False
+22332,positive,full,[],none,False
+22370,negative,none,['weight gain'],moderate,False
+22461,mixed,unclear,[],none,False
+22495,positive,full,[],none,False
+22513,positive,full,[],none,False
+22536,mixed,unclear,['headache'],mild,False
+22592,mixed,unclear,[],none,False
+22611,positive,unclear,[],none,False
+22698,positive,full,[],none,False
+22721,negative,partial,[],none,False
+22749,positive,full,[],none,False
+22763,negative,none,[],none,False
+22893,mixed,unclear,[],none,False
+22942,mixed,partial,['upset stomach'],severe,False
+23009,negative,unclear,[],none,False
+23028,positive,full,[],none,False
+23159,mixed,unclear,[],none,False
+23160,positive,full,['insomnia'],mild,False
+23168,positive,unclear,[],none,False
+23180,positive,full,[],none,False
+23228,negative,unclear,['dependence'],severe,False
+23265,mixed,unclear,['tooth decay'],moderate,False
+23302,positive,full,[],none,False
+23321,mixed,partial,[],none,False
+23396,positive,full,[],none,False
+23419,positive,full,['withdrawal symptoms'],moderate,False
+23429,positive,full,[],none,False
+23459,positive,full,[],none,False
+23473,positive,unclear,[],none,False
+23499,positive,partial,[],none,False
+23518,positive,full,[],none,False
+23550,positive,full,[],none,False
+23575,positive,full,[],none,True
+23669,mixed,unclear,[],none,False
+23682,positive,full,['euphoria'],mild,False
+23771,positive,full,[],none,False
+23820,negative,unclear,[],none,False
+23843,positive,full,[],none,False
+23915,negative,none,['skin peeling'],moderate,True
+23960,positive,unclear,[],none,False
+24060,negative,unclear,['skin irritation'],moderate,False
+24095,mixed,unclear,[],none,False
+24166,positive,full,[],none,False
+24245,mixed,unclear,[],none,False
+24359,negative,unclear,[],none,False
+24375,mixed,unclear,[],none,False
+24429,negative,unclear,[],none,False
+24462,negative,unclear,[],none,False
+24491,negative,none,['vomiting'],moderate,True
+24556,positive,full,[],none,False
+24728,mixed,unclear,[],none,False
+24753,mixed,unclear,[],none,False
+24799,negative,unclear,[],none,False
+24865,negative,partial,[],severe,True
+24874,mixed,unclear,[],none,False
+25117,mixed,unclear,[],none,False
+25127,negative,none,['worsening pain'],severe,False
+25211,mixed,unclear,['hot flashes'],moderate,False
+25214,positive,full,[],none,False
+25306,mixed,unclear,[],none,False
+25401,positive,full,[],none,False
+25434,positive,partial,['hair loss'],mild,False
+25474,negative,unclear,"['erectile dysfunction', 'decreased ejaculate volume']",moderate,False
+25494,mixed,full,['decreased libido'],moderate,True
+25497,positive,full,[],none,False
+25571,negative,none,[],none,False
+25572,negative,unclear,[],none,False
+25592,positive,full,[],none,False
+25640,mixed,partial,['leg cramps'],moderate,False
+25765,mixed,unclear,[],none,False
+25821,negative,none,"['irregular periods', 'nausea']",moderate,True
+25845,positive,full,[],none,False
+25847,negative,full,"['depression', 'crying spells']",severe,True
+26067,positive,full,[],none,False
+26070,negative,unclear,['cramps'],moderate,False
+26105,mixed,unclear,[],none,False
+26115,negative,unclear,['heavy bleeding'],severe,False
+26203,negative,unclear,['bleeding'],moderate,False
+26241,negative,unclear,"['irregular bleeding', 'mood changes']",moderate,False
+26267,positive,full,[],none,False
+26383,mixed,partial,"['mood swings', 'bloating']",moderate,False
+26435,positive,full,[],none,False
+26451,negative,unclear,['mood changes'],mild,False
+26456,positive,full,[],none,False
+26536,positive,full,[],none,False
+26558,mixed,unclear,[],none,False
+26565,mixed,unclear,[],none,False
+26624,mixed,unclear,[],none,False
+26782,negative,unclear,[],none,False
+26814,mixed,unclear,[],none,False
+26853,mixed,unclear,[],none,False
+26936,positive,full,[],none,False
+27014,negative,none,[],none,False
+27020,mixed,partial,[],none,False
+27022,mixed,unclear,[],none,False
+27033,negative,unclear,[],none,False
+27062,mixed,partial,[],none,False
+27182,negative,none,[],none,True
+27203,positive,full,[],none,False
+27295,positive,full,[],none,False
+27319,mixed,unclear,[],none,False
+27380,mixed,full,['nausea'],mild,False
+27381,positive,full,[],none,False
+27389,positive,full,[],none,False
+27395,positive,full,[],none,False
+27429,negative,unclear,['nausea'],moderate,False
+27498,negative,unclear,[],none,False
+27641,positive,full,[],none,False
+27744,positive,full,[],none,False
+27750,mixed,unclear,['nausea'],mild,False
+27768,mixed,unclear,[],none,False
+27773,mixed,unclear,[],none,False
+27794,positive,full,[],none,False
+27964,positive,full,['headache'],mild,False
+27966,mixed,partial,[],none,True
+28025,negative,unclear,"['mood swings', 'anxiety', 'anger']",severe,False
+28409,mixed,unclear,[],none,False
+28478,mixed,full,['anxiety'],moderate,False
+28663,mixed,unclear,[],none,False
+28687,mixed,unclear,[],none,False
+28718,negative,unclear,"['hot flashes', 'fatigue', 'carbohydrate craving', 'weight gain']",severe,True
+28785,mixed,unclear,[],none,False
+28839,positive,full,[],none,False
+28870,negative,unclear,['headache'],severe,False
+28889,mixed,unclear,[],none,False
+28920,negative,none,[],none,False
+28934,negative,unclear,[],none,False
+28943,mixed,partial,[],none,False
+28951,positive,partial,[],none,False
+29011,positive,full,[],none,False
+29069,positive,full,[],none,False
+29090,mixed,unclear,['tingling'],mild,False
+29092,mixed,unclear,[],none,False
+29103,positive,unclear,[],none,False
+29121,positive,full,[],none,False
+29135,negative,unclear,[],none,False
+29241,negative,none,['hair loss'],severe,True
+29245,positive,full,[],none,False
+29265,positive,full,[],none,False
+29285,negative,unclear,"['crying spells', 'noise sensitivity']",severe,False
+29315,negative,unclear,[],none,False
+29425,negative,unclear,"['tingling', 'numbness', 'appetite loss']",moderate,False
+29444,negative,unclear,"['poor concentration', 'tingling', 'muscle twitching']",severe,True
+29464,negative,unclear,[],none,False
+29490,negative,unclear,['tingling'],severe,False
+29531,positive,full,[],none,False
+29654,positive,unclear,[],none,False
+29682,positive,full,[],none,False
+29758,negative,none,['weight gain'],severe,True
+29890,positive,full,[],none,False
+29898,mixed,unclear,[],none,False
+29946,positive,partial,[],none,False
+29997,positive,full,[],none,False
+30028,mixed,unclear,[],none,False
+30087,mixed,partial,[],none,False
+30103,positive,full,[],none,False
+30206,mixed,unclear,[],none,False
+30358,negative,unclear,[],none,False
+30362,positive,full,[],none,False
+30518,negative,unclear,['burning pain'],severe,False
+30568,negative,none,['burning pain'],severe,False
+30614,positive,full,[],none,False
+30634,mixed,unclear,[],none,False
+30653,mixed,unclear,[],none,False
+30657,mixed,full,['discomfort'],mild,False
+30686,mixed,unclear,[],none,False
+30724,negative,unclear,['burning'],severe,False
+30737,negative,unclear,"['burning', 'itching']",severe,False
+30817,negative,unclear,['discomfort'],severe,False
+30891,negative,none,"['itching', 'burning']",severe,False
+30967,negative,none,[],none,False
+30992,mixed,unclear,[],none,False
+31001,negative,unclear,"['itching', 'burning']",severe,False
+31004,negative,unclear,['burning'],moderate,False
+31010,negative,unclear,['burning'],moderate,False
+31028,negative,unclear,['burning'],moderate,False
+31038,negative,none,['burning'],severe,True
+31121,positive,full,[],none,False
+31140,negative,unclear,['burning'],severe,False
+31170,negative,unclear,[],none,False
+31225,negative,unclear,[],none,False
+31228,negative,unclear,[],none,False
+31241,negative,unclear,[],none,False
+31242,negative,none,[],none,False
+31245,negative,none,[],none,False
+31254,negative,none,"['itching', 'burning']",severe,False
+31262,negative,unclear,['burning'],severe,False
+31289,negative,unclear,[],none,False
+31311,negative,unclear,['burning'],severe,False
+31316,negative,unclear,"['burning', 'itching']",severe,False
+31338,negative,unclear,"['burning', 'itching']",severe,False
+31353,negative,unclear,['burning'],severe,False
+31372,mixed,unclear,[],none,False
+31396,negative,unclear,"['itching', 'burning']",severe,False
+31414,negative,unclear,['burning'],moderate,False
+31486,negative,none,"['burning', 'itching']",severe,True
+31500,negative,unclear,"['burning', 'itching']",severe,False
+31504,negative,unclear,['burning'],severe,False
+31552,negative,unclear,"['burning', 'itching']",moderate,False
+31576,mixed,unclear,[],none,False
+31586,mixed,unclear,[],none,False
+31668,mixed,unclear,[],none,False
+31686,negative,unclear,['burning'],severe,False
+31762,mixed,unclear,[],none,False
+31806,mixed,unclear,[],none,False
+31818,negative,unclear,"['burning', 'itching']",severe,False
+31858,mixed,unclear,"['burning', 'itching']",severe,False
+31882,negative,unclear,['burning'],moderate,False
+31918,positive,full,[],none,False
+31933,mixed,unclear,[],none,False
+31949,negative,unclear,"['burning', 'itching']",severe,False
+31954,negative,unclear,['burning'],moderate,False
+32004,negative,none,[],none,False
+32021,positive,full,[],none,False
+32027,negative,none,"['burning', 'itching']",moderate,False
+32083,mixed,unclear,[],none,False
+32109,mixed,unclear,[],none,False
+32174,mixed,partial,['mood swings'],moderate,False
+32186,positive,partial,[],none,False
+32224,positive,full,[],none,False
+32255,negative,unclear,"['angioedema', 'rash', 'swelling']",severe,True
+32341,negative,unclear,"[""raynaud's"", 'muscle spasms', 'cramps', 'joint pain', 'tinnitus']",severe,False
+32363,mixed,full,[],none,False
+32387,positive,unclear,[],none,False
+32403,negative,unclear,['anaphylaxis'],severe,False
+32419,negative,none,[],none,False
+32427,mixed,partial,['headache'],severe,False
+32474,positive,partial,[],none,False
+32498,negative,unclear,[],none,False
+32525,mixed,full,"['hypotension', 'fainting']",severe,False
+32531,negative,full,"['nausea', 'fatigue', 'cramps']",moderate,False
+32543,negative,none,['cough'],moderate,True
+32620,negative,unclear,['edema'],moderate,False
+32661,positive,unclear,[],none,False
+32713,positive,full,[],none,False
+32724,mixed,full,['fatigue'],mild,False
+32786,positive,unclear,[],none,False
+32930,positive,full,[],none,False
+32953,negative,partial,['breakthrough bleeding'],moderate,False
+32981,mixed,unclear,[],none,False
+32988,negative,unclear,['cramps'],severe,False
+32994,negative,unclear,"['emotional lability', 'crying', 'bloating', 'heavy periods']",moderate,True
+33030,positive,unclear,[],none,False
+33047,positive,unclear,[],none,False
+33072,positive,full,[],none,False
+33073,positive,full,['spotting'],mild,False
+33254,mixed,unclear,[],none,False
+33399,negative,unclear,"['depression', 'acne']",severe,False
+33410,positive,full,[],none,False
+33498,positive,full,['decreased appetite'],mild,False
+33522,mixed,full,"['irritability', 'acne']",moderate,False
+33530,positive,unclear,[],none,False
+33560,positive,unclear,[],none,False
+33594,mixed,unclear,[],none,False
+33600,negative,full,"['mood changes', 'decreased libido']",mild,False
+33611,positive,full,[],none,False
+33635,negative,unclear,[],none,True
+33644,positive,unclear,[],none,False
+33656,positive,unclear,[],none,False
+33664,mixed,unclear,[],none,False
+33724,negative,none,"['bleeding', 'cramps']",severe,False
+33730,positive,full,[],none,False
+33780,mixed,full,['anxiety'],moderate,False
+33825,mixed,unclear,[],none,False
+33842,positive,full,[],none,False
+33856,mixed,unclear,[],none,False
+33973,mixed,unclear,['breast enlargement'],mild,False
+33981,mixed,unclear,[],none,False
+33985,mixed,full,[],none,False
+33989,mixed,unclear,[],none,False
+34083,negative,unclear,"['hair loss', 'dehydration']",moderate,False
+34101,positive,unclear,[],none,False
+34108,mixed,partial,[],none,False
+34125,mixed,unclear,[],none,False
+34129,mixed,partial,['insomnia'],moderate,False
+34153,mixed,unclear,[],none,False
+34157,positive,full,[],none,False
+34180,negative,none,[],none,False
+34199,negative,none,[],none,False
+34234,mixed,unclear,[],none,False
+34252,mixed,unclear,[],none,False
+34255,mixed,unclear,[],none,False
+34256,mixed,full,"['withdrawal symptoms', 'insomnia']",severe,False
+34267,negative,none,[],none,False
+34299,positive,full,['decreased libido'],mild,False
+34409,negative,none,"['fatigue', 'shortness of breath', 'leg pain', 'hot flashes', 'nausea']",severe,False
+34434,mixed,unclear,[],none,False
+34495,mixed,unclear,[],none,False
+34519,mixed,unclear,[],none,False
+34537,mixed,unclear,[],none,False
+34559,negative,none,[],none,False
+34647,mixed,partial,[],none,False
+34665,mixed,unclear,[],none,False
+34670,positive,full,[],none,False
+34684,mixed,unclear,[],none,False
+34745,mixed,unclear,[],none,False
+34857,negative,unclear,"['vertigo', 'loss of balance']",severe,False
+34892,mixed,unclear,[],none,False
+34893,mixed,unclear,[],none,False
+34920,positive,full,[],none,False
+34970,negative,unclear,['plantar fasciitis'],moderate,False
+34978,negative,none,"['joint pain', 'tendon inflammation', 'vision problems']",severe,True
+35070,mixed,unclear,[],none,False
+35089,positive,full,[],none,False
+35126,negative,unclear,"['tendon problems', 'exhaustion', 'gait changes']",severe,False
+35144,negative,unclear,['joint pain'],severe,False
+35164,negative,unclear,['joint pain'],severe,False
+35213,mixed,unclear,[],none,False
+35254,mixed,full,['tendonitis'],severe,False
+35274,positive,full,[],none,False
+35334,mixed,unclear,[],none,False
+35520,mixed,unclear,[],none,False
+35544,positive,full,[],none,False
+35589,negative,unclear,[],severe,False
+35625,negative,none,[],none,False
+35650,negative,unclear,[],none,False
+35677,positive,full,[],none,False
+35823,negative,unclear,[],none,True
+35840,positive,full,[],none,False
+35856,mixed,unclear,[],none,True
+35951,mixed,full,[],none,False
+35983,positive,full,[],none,False
+36139,mixed,unclear,[],none,False
+36196,mixed,unclear,['allergic reaction'],moderate,False
+36244,negative,unclear,['skin pain'],moderate,False
+36264,positive,full,[],none,False
+36276,positive,full,[],none,False
+36293,mixed,unclear,[],none,False
+36332,mixed,full,"['itching', 'pain']",moderate,False
+36335,positive,full,[],none,False
+36339,mixed,unclear,[],none,False
+36404,negative,partial,"['skin irritation', 'rash']",severe,False
+36464,negative,unclear,['difficulty concentrating'],severe,False
+36526,negative,unclear,[],none,False
+36539,mixed,unclear,[],none,False
+36558,positive,full,[],none,False
+36627,positive,full,[],none,False
+36635,mixed,unclear,[],none,False
+36694,positive,full,[],none,False
+36704,positive,full,[],none,False
+36773,mixed,unclear,[],none,False
+36778,mixed,unclear,[],none,False
+37045,negative,unclear,['hallucinations'],severe,False
+37081,mixed,unclear,[],none,False
+37094,positive,full,['headache'],mild,True
+37118,negative,none,['insomnia'],severe,False
+37128,mixed,unclear,[],none,False
+37136,mixed,unclear,[],none,False
+37212,mixed,unclear,[],none,False
+37339,mixed,unclear,[],none,False
+37343,negative,unclear,['fatigue'],moderate,False
+37352,mixed,unclear,[],none,False
+37445,positive,full,[],none,False
+37474,mixed,unclear,[],none,False
+37535,mixed,unclear,[],none,False
+37543,mixed,partial,[],none,False
+37602,mixed,partial,[],none,False
+37617,mixed,unclear,[],none,False
+37625,positive,full,[],none,False
+37652,mixed,unclear,[],none,False
+37691,positive,full,[],none,False
+37742,positive,full,[],none,False
+37760,positive,full,[],none,False
+37814,negative,unclear,[],none,False
+37876,negative,none,['vomiting'],severe,True
+37895,negative,none,['acne'],moderate,False
+37910,mixed,full,[],none,False
+37953,mixed,full,['elevated blood pressure'],moderate,False
+37954,mixed,unclear,[],none,False
+37974,positive,full,[],none,False
+38026,mixed,unclear,[],none,False
+38050,mixed,unclear,[],none,False
+38138,mixed,unclear,[],none,False
+38160,negative,none,[],none,False
+38183,negative,unclear,[],none,False
+38344,mixed,unclear,[],none,False
+38354,positive,full,[],none,False
+38416,positive,full,[],none,False
+38453,positive,full,[],none,False
+38477,mixed,unclear,[],none,False
+38500,negative,unclear,[],none,False
+38527,negative,unclear,"['cramping', 'bleeding']",severe,False
+38578,negative,unclear,['bleeding'],moderate,False
+38611,mixed,unclear,[],none,False
+38671,positive,full,['light bleeding'],mild,False
+38747,negative,unclear,[],none,False
+38754,negative,unclear,[],none,False
+38988,positive,full,['constipation'],moderate,False
+39028,negative,none,[],none,False
+39037,positive,full,[],none,False
+39195,mixed,unclear,[],none,False
+39302,mixed,partial,[],none,False
+39326,mixed,unclear,[],none,False
+39349,positive,full,[],none,False
+39390,positive,full,"['constipation', 'dizziness']",moderate,False
+39471,mixed,unclear,[],none,False
+39498,negative,none,"['sleepiness', 'fatigue']",moderate,True
+39531,positive,full,[],none,False
+39623,negative,none,"['itching', 'burning', 'swollen lymph nodes']",severe,True
+39625,positive,full,[],none,False
+39641,negative,none,"['nausea', 'diarrhea']",severe,False
+39652,positive,full,[],none,False
+39656,positive,full,[],none,False
+39760,mixed,unclear,[],none,False
+39854,negative,unclear,"['dizziness', 'nausea']",moderate,False
+39888,negative,partial,[],none,True
+40033,positive,full,[],none,False
+40092,positive,unclear,[],none,True
+40177,negative,none,"['stomach pain', 'atrial fibrillation']",moderate,False
+40195,negative,none,['fatal outcome'],severe,True
+40206,negative,unclear,['fatigue'],moderate,False
+40242,mixed,partial,[],none,False
+40289,mixed,partial,['muscle spasms'],moderate,False
+40393,negative,unclear,['hand stiffness'],moderate,False
+40406,mixed,unclear,[],none,False
+40442,negative,none,[],none,True
+40475,mixed,partial,[],none,False
+40547,positive,full,"['dry mouth', 'drowsiness']",mild,False
+40602,mixed,unclear,[],none,False
+40629,positive,unclear,[],none,False
+40647,negative,unclear,"['abnormal dreams', 'insomnia']",moderate,False
+40756,positive,full,[],none,False
+40796,mixed,unclear,[],none,False
+40837,positive,full,[],none,False
+40841,mixed,unclear,[],none,False
+40907,positive,full,[],none,False
+41036,positive,full,[],none,False
+41134,mixed,unclear,[],none,False
+41178,positive,full,[],none,False
+41307,mixed,partial,[],none,False
+41370,mixed,unclear,[],none,False
+41441,negative,none,[],none,True
+41474,positive,full,[],none,False
+41626,positive,full,[],none,False
+41632,mixed,full,[],none,False
+41735,positive,full,[],none,False
+41778,negative,unclear,[],none,False
+41836,positive,full,[],none,False
+41837,positive,full,[],none,False
+41900,negative,unclear,['erectile dysfunction'],moderate,False
+41978,mixed,partial,[],none,False
+42049,mixed,partial,['acne flare'],mild,False
+42103,negative,none,[],none,False
+42121,positive,full,[],none,False
+42262,positive,full,[],none,False
+42290,negative,unclear,"['chest pain', 'chest tightness']",severe,False
+42292,positive,full,[],none,False
+42337,positive,full,[],none,False
+42345,positive,full,[],none,False
+42352,positive,full,[],none,False
+42362,positive,full,[],none,False
+42372,mixed,full,['slow pulse'],moderate,False
+42383,positive,full,[],none,False
+42454,positive,full,[],none,False
+42462,mixed,unclear,[],none,False
+42472,mixed,unclear,[],none,False
+42487,mixed,unclear,['weight loss'],mild,False
+42525,mixed,partial,[],none,False
+42528,negative,partial,[],none,False
+42644,mixed,unclear,[],none,False
+42653,positive,unclear,[],none,False
+42688,positive,full,[],none,False
+42711,negative,none,"['cough', 'sleep disruption']",severe,False
+42774,mixed,unclear,[],none,False
+42859,positive,full,[],none,False
+42861,negative,unclear,['nausea'],severe,False
+42947,mixed,full,"['breathing difficulty', 'drowsiness']",severe,False
+43023,negative,unclear,['dizziness'],moderate,False
+43038,negative,none,['low blood sugar'],severe,False
+43047,mixed,unclear,[],none,False
+43078,positive,full,[],none,False
+43180,negative,unclear,"['mood changes', 'depression', 'irregular bleeding']",moderate,False
+43193,negative,unclear,['irritability'],moderate,False
+43263,positive,full,[],none,False
+43265,positive,full,[],none,False
+43280,mixed,unclear,[],none,False
+43332,positive,full,[],none,False
+43343,negative,none,[],none,False
+43355,negative,unclear,[],severe,False
+43369,mixed,full,[],none,False
+43424,positive,full,[],none,False
+43438,negative,unclear,['lightheadedness'],mild,False
+43459,positive,full,[],none,False
+43464,positive,full,[],none,False
+43496,positive,full,[],none,False
+43517,positive,full,[],none,False
+43623,positive,full,[],none,False
+43673,positive,full,"['cramps', 'headache']",mild,False
+43692,negative,none,"['uterine bleeding', 'uterine pain']",severe,True
+43751,mixed,unclear,[],none,False
+43761,mixed,full,"['constipation', 'nausea', 'palpitations', 'drowsiness']",moderate,False
+43765,negative,none,[],none,False
+43953,negative,unclear,"['weight gain', 'heavy periods']",moderate,False
+43995,positive,full,[],none,True
+44087,mixed,unclear,[],none,False
+44150,negative,unclear,['headache'],severe,False
+44177,positive,full,['breast tenderness'],mild,False
+44229,positive,full,[],none,False
+44231,mixed,unclear,"['nausea', 'spotting']",moderate,False
+44358,mixed,unclear,['acne'],mild,True
+44407,positive,full,['breast growth'],mild,False
+44421,positive,full,[],none,False
+44454,negative,unclear,"['mood changes', 'bloating']",moderate,False
+44475,mixed,unclear,[],none,False
+44497,negative,unclear,"['yeast infection', 'bleeding', 'decreased appetite', 'decreased libido']",moderate,False
+44512,mixed,full,"['mood swings', 'chest pain']",moderate,False
+44542,positive,unclear,[],none,False
+44574,positive,full,[],none,False
+44586,positive,full,[],none,False
+44624,mixed,unclear,[],none,False
+44727,mixed,unclear,[],none,False
+44740,negative,unclear,['skin pain'],severe,False
+44872,negative,none,[],none,False
+44911,mixed,unclear,[],none,False
+44912,positive,full,[],none,False
+44931,negative,none,[],none,True
+44959,mixed,unclear,[],none,False
+45031,positive,unclear,[],none,False
+45049,positive,unclear,[],none,False
+45050,positive,full,[],none,False
+45077,negative,partial,[],none,True
+45078,positive,full,[],none,False
+45085,mixed,unclear,[],none,False
+45103,mixed,unclear,[],none,False
+45118,mixed,full,['lack of energy'],mild,False
+45240,positive,unclear,[],none,False
+45262,positive,full,[],none,False
+45272,positive,full,[],none,False
+45312,positive,full,[],none,False
+45430,positive,full,[],none,False
+45496,mixed,unclear,[],none,False
+45545,positive,full,[],none,False
+45559,positive,partial,[],none,False
+45674,positive,unclear,[],none,False
+45689,negative,none,"['weight gain', 'emotional numbness', 'apathy']",severe,True
+45704,mixed,partial,[],none,False
+45722,positive,full,[],none,False
+45799,positive,unclear,[],none,False
+45863,mixed,full,[],none,True
+45865,positive,full,[],none,False
+45897,mixed,unclear,"['serotonin syndrome', 'muscle spasms', 'difficulty speaking']",severe,False
+45943,mixed,unclear,[],none,False
+45972,positive,full,[],none,False
+46014,positive,full,[],none,False
+46022,positive,full,[],none,False
+46029,mixed,unclear,[],none,False
+46042,positive,full,[],none,False
+46049,positive,full,[],none,False
+46061,mixed,unclear,[],none,False
+46074,positive,full,[],none,False
+46095,negative,unclear,['cancer'],severe,False
+46102,positive,full,[],none,False
+46119,mixed,full,"['muscle weakness', 'inability to walk']",severe,True
+46122,positive,unclear,[],none,False
+46125,positive,unclear,[],none,True
+46147,mixed,unclear,[],none,False
+46206,mixed,unclear,[],none,False
+46208,positive,full,[],none,False
+46232,positive,full,[],none,False
+46253,mixed,partial,[],none,False
+46320,negative,partial,[],none,False
+46379,mixed,unclear,[],none,False
+46406,mixed,partial,[],none,False
+46414,mixed,partial,"['appetite loss', 'weight loss']",mild,False
+46427,positive,full,[],none,False
+46461,negative,partial,[],none,False
+46483,negative,partial,[],none,False
+46494,positive,full,[],none,False
+46513,mixed,unclear,[],none,False
+46516,positive,full,[],none,False
+46540,mixed,unclear,[],none,False
+46555,negative,unclear,"['headache', 'dizziness', 'bruising', 'chills', 'bloodshot eyes', 'joint pain', 'hives']",severe,False
+46568,mixed,unclear,[],none,False
+46617,positive,full,[],none,False
+46653,positive,full,['arm pain'],mild,False
+46775,positive,full,[],none,False
+46796,positive,full,[],none,False
+46880,positive,unclear,[],none,False
+46887,negative,none,[],mild,False
+46917,positive,full,[],none,False
+46980,negative,unclear,[],none,False
+47002,positive,full,[],none,False
+47103,positive,full,[],none,False
+47172,positive,unclear,[],none,False
+47380,negative,none,[],none,False
+47404,mixed,unclear,[],none,False
+47406,negative,none,[],none,False
+47439,mixed,full,"['constipation', 'yeast infections']",moderate,False
+47464,negative,unclear,['severe tremors'],severe,False
+47596,negative,unclear,"['feeling hot', 'diarrhea', 'fatigue', 'bloating']",moderate,False
+47613,negative,unclear,"['headache', 'depression', 'insomnia']",moderate,False
+47677,mixed,full,[],none,False
+47725,positive,full,[],none,False
+47781,negative,unclear,['peeling'],mild,True
+47802,negative,none,[],none,False
+47834,positive,full,[],none,False
+47840,mixed,unclear,"['redness', 'soreness']",moderate,False
+47841,negative,none,['acne flare'],moderate,True
+47871,positive,full,[],none,False
+47901,positive,full,"['dryness', 'redness']",mild,False
+47909,positive,full,['irritation'],mild,False
+47958,mixed,full,"['vivid dreams', 'bad comedown']",moderate,False
+48115,positive,full,[],none,False
+48216,mixed,unclear,[],none,False
+48335,negative,unclear,"['agitation', 'confusion', 'delusions', 'confrontational behavior']",severe,False
+48343,mixed,unclear,[],none,False
+48347,mixed,unclear,[],none,False
+48353,positive,full,[],none,False
+48499,negative,unclear,[],none,False
+48504,negative,unclear,[],none,False
+48613,negative,unclear,"['fatigue', 'sleepiness']",moderate,False
+48621,negative,unclear,['spotting'],moderate,False
+48683,negative,unclear,"['weight gain', 'excessive sleep']",moderate,False
+48710,negative,unclear,"['headaches', 'stomach aches']",moderate,False
+48788,positive,unclear,[],none,False
+48798,mixed,unclear,[],none,False
+48824,negative,unclear,"['weight gain', 'anxiety', 'depression']",moderate,False
+48879,negative,unclear,['weight gain'],moderate,False
+48923,mixed,unclear,['mood changes'],moderate,False
+49005,negative,unclear,[],none,True
+49018,mixed,full,[],mild,False
+49084,negative,unclear,['mood swings'],moderate,False
+49151,negative,unclear,"['cramps', 'headaches', 'mood swings', 'weight gain']",severe,False
+49233,mixed,partial,[],none,False
+49491,positive,unclear,['spotting'],mild,False
+49516,positive,unclear,[],none,True
+49520,negative,unclear,['anemia'],moderate,True
+49530,mixed,unclear,[],none,False
+49705,positive,partial,[],none,False
+49744,negative,none,[],none,False
+49746,negative,unclear,[],none,False
+49779,mixed,unclear,[],none,False
+49803,positive,full,[],none,False
+49806,mixed,unclear,[],none,False
+49815,mixed,unclear,[],none,False
+49829,negative,none,['out of body experiences'],moderate,True
+49838,mixed,unclear,[],none,False
+49840,positive,full,[],none,False
+49857,negative,unclear,['heart palpitations'],moderate,False
+49869,mixed,unclear,[],none,False
+49871,negative,unclear,"['leg swelling', 'foot swelling']",moderate,False
+49886,positive,full,[],none,False
+49974,mixed,unclear,[],none,False
+49985,positive,full,[],none,False
+50006,negative,none,[],none,False
+50027,negative,none,[],none,False
+50044,positive,full,[],none,False
+50110,positive,full,[],none,False
+50201,positive,full,['depression'],mild,False
+50213,mixed,partial,['weight gain'],moderate,False
+50228,negative,unclear,"['dizziness', 'increased appetite']",mild,False
+50234,negative,none,['insomnia'],moderate,False
+50250,mixed,unclear,[],none,False
+50273,mixed,unclear,[],none,False
+50293,mixed,unclear,[],none,False
+50314,positive,full,[],none,False
+50382,mixed,unclear,[],none,False
+50401,positive,full,[],none,False
+50501,negative,none,['suicidal thoughts'],severe,True
+50551,mixed,partial,[],none,False
+50555,positive,full,[],none,False
+50696,positive,partial,[],none,False
+50726,mixed,unclear,[],none,False
+50736,positive,full,[],none,False
+50752,positive,full,[],none,False
+50761,positive,partial,[],none,False
+50792,mixed,full,['drowsiness'],moderate,False
+50796,positive,full,['fatigue'],mild,False
+50840,mixed,unclear,[],none,False
+50843,mixed,unclear,[],none,False
+50889,negative,unclear,['stomach pain'],severe,False
+50925,mixed,partial,[],none,False
+50938,positive,full,[],none,False
+50965,mixed,unclear,[],none,False
+51078,mixed,unclear,[],none,False
+51094,mixed,unclear,[],none,False
+51126,negative,partial,"['vomiting', 'stomach pain']",severe,False
+51168,negative,partial,[],none,False
+51175,mixed,unclear,[],none,False
+51210,mixed,unclear,[],none,False
+51223,mixed,unclear,[],none,False
+51256,mixed,unclear,[],none,False
+51293,positive,unclear,[],none,False
+51300,negative,none,[],none,False
+51424,positive,partial,[],none,False
+51431,negative,none,"['sore throat', 'fatigue']",moderate,False
+51639,mixed,unclear,[],none,False
+51640,mixed,unclear,[],none,False
+51644,mixed,unclear,[],none,False
+51648,mixed,unclear,[],none,False
+51671,negative,unclear,['cough'],severe,False
+51676,positive,full,[],none,False
+51690,negative,partial,[],none,False
+51885,mixed,unclear,[],none,False
+51979,mixed,full,['insomnia'],moderate,False
+52037,positive,full,[],none,False
+52042,positive,full,[],none,False
+52053,positive,full,[],none,False
+52116,positive,full,[],none,False
+52139,positive,full,[],none,False
+52161,mixed,partial,[],none,True
+52186,mixed,partial,[],none,False
+52232,positive,full,[],none,False
+52260,negative,partial,"['dizziness', 'nausea']",moderate,True
+52329,negative,unclear,[],none,False
+52379,negative,unclear,[],none,False
+52389,mixed,partial,[],none,False
+52472,positive,unclear,[],none,False
+52478,mixed,partial,['scalp problems'],moderate,False
+52603,mixed,unclear,[],none,False
+52624,mixed,partial,[],none,False
+52655,positive,full,[],none,False
+52688,mixed,unclear,[],none,False
+52770,mixed,partial,[],none,False
+52782,positive,full,[],none,False
+52860,positive,unclear,[],none,False
+52887,positive,unclear,[],none,False
+52954,positive,full,[],none,False
+52995,negative,unclear,['headache'],moderate,False
+53112,positive,full,[],none,False
+53136,negative,unclear,['vomiting'],moderate,False
+53164,mixed,unclear,[],none,False
+53185,negative,unclear,[],none,True
+53353,negative,none,[],none,True
+53386,mixed,unclear,[],none,False
+53389,negative,unclear,[],none,False
+53393,mixed,unclear,[],none,False
+53412,positive,full,[],none,False
+53477,mixed,full,"['nausea', 'stomach pain']",moderate,False
+53484,negative,unclear,[],none,False
+53551,positive,full,[],none,False
+53557,mixed,unclear,['weight gain'],mild,False
+53672,negative,unclear,['spotting'],moderate,False
+53734,positive,full,[],none,False
+53794,mixed,unclear,[],none,False
+53805,positive,full,[],none,False
+53877,positive,full,[],none,False
+53991,positive,partial,[],none,False
+53996,negative,unclear,[],none,False
+54005,positive,unclear,[],none,False
+54477,positive,full,[],none,False
+54511,positive,full,[],none,False
+54552,mixed,unclear,"['headache', 'thirst', 'fatigue', 'jitteriness']",moderate,False
+54577,mixed,unclear,"['insomnia', 'lightheadedness', 'dizziness']",moderate,False
+54585,negative,none,[],none,False
+54682,positive,full,[],none,False
+54830,positive,full,"['constipation', 'shakiness']",mild,False
+54897,negative,unclear,[],none,False
+54916,mixed,unclear,[],none,False
+54931,positive,unclear,[],none,False
+54976,positive,full,[],none,False
+55176,mixed,partial,['low libido'],moderate,False
+55206,positive,unclear,[],none,False
+55316,positive,full,[],none,False
+55425,positive,partial,[],none,False
+55467,positive,full,[],none,False
+55542,positive,unclear,[],none,False
+55576,mixed,unclear,[],none,False
+55632,positive,full,[],none,False
+55661,negative,unclear,[],none,False
+55705,negative,unclear,[],none,False
+55709,negative,unclear,['negative thoughts'],severe,False
+55751,negative,unclear,[],none,False
+55821,positive,full,[],none,False
+55881,positive,full,[],none,False
+55886,negative,unclear,['acid reflux'],moderate,False
+55895,positive,full,[],none,False
+55955,mixed,partial,"['nausea', 'sweating']",mild,False
+55996,negative,unclear,[],none,False
+56014,negative,unclear,[],none,False
+56043,negative,none,[],none,False
+56088,mixed,unclear,[],none,False
+56107,mixed,partial,[],none,True
+56110,positive,unclear,[],none,False
+56151,positive,full,[],none,False
+56284,mixed,partial,[],none,True
+56327,mixed,unclear,[],none,False
+56347,positive,unclear,[],none,False
+56366,positive,full,[],none,False
+56406,mixed,unclear,[],none,False
+56489,negative,unclear,"['itchy eyes', 'sinus pain', 'runny nose', 'allergic reaction']",moderate,False
+56594,positive,partial,[],none,False
+56624,mixed,unclear,[],none,False
+56720,positive,partial,[],none,False
+56729,mixed,unclear,[],none,False
+56799,negative,unclear,[],none,False
+56821,positive,full,[],none,False
+56860,mixed,unclear,[],none,False
+56898,negative,unclear,[],none,False
+56902,negative,unclear,['headache'],moderate,False
+56903,mixed,partial,[],none,False
+56934,negative,unclear,[],none,False
+56940,positive,unclear,[],none,False
+56986,positive,full,[],none,False
+57000,mixed,full,['dry mouth'],severe,False
+57095,negative,unclear,['constipation'],moderate,False
+57177,positive,full,[],none,False
+57181,negative,none,"['vomiting', 'dehydration']",severe,False
+57247,positive,full,[],none,False
+57268,negative,none,[],none,False
+57499,positive,full,[],none,False
+57538,mixed,partial,[],none,False
+57646,negative,unclear,[],none,False
+57647,positive,partial,[],none,False
+57734,positive,full,[],none,False
+57738,negative,partial,[],none,False
+57770,positive,full,[],none,False
+57827,positive,unclear,[],none,False
+57829,negative,unclear,['nausea'],severe,False
+57911,positive,full,[],none,False
+57914,positive,full,['drowsiness'],mild,False
+58122,positive,full,[],none,False
+58169,positive,full,[],none,False
+58218,positive,full,[],none,False
+58327,mixed,unclear,['increased libido'],mild,False
+58345,mixed,partial,[],none,False
+58508,negative,unclear,[],none,False
+58511,mixed,partial,[],none,False
+58523,negative,unclear,['hair loss'],moderate,False
+58630,positive,unclear,[],none,False
+58673,mixed,partial,[],none,False
+58708,positive,full,[],none,False
+58738,positive,full,['sun sensitivity'],mild,False
+58750,positive,full,"['burning', 'itching', 'tingling']",mild,False
+58758,positive,full,[],none,False
+58772,mixed,unclear,[],none,False
+58804,mixed,unclear,[],none,False
+58827,mixed,unclear,[],none,False
+59010,mixed,full,['weight gain'],mild,False
+59068,mixed,unclear,[],none,False
+59113,positive,full,[],none,False
+59124,positive,full,[],none,False
+59253,positive,full,[],none,False
+59335,positive,full,[],none,False
+59380,mixed,full,['itching'],moderate,False
+59417,negative,unclear,[],none,False
+59462,positive,full,[],none,False
+59506,negative,partial,[],none,False
+59631,positive,full,['breast enlargement'],mild,False
+59699,mixed,unclear,[],none,False
+59783,mixed,full,['low libido'],moderate,False
+59835,positive,full,[],none,False
+59836,positive,full,[],none,False
+59893,positive,unclear,[],none,False
+59898,positive,full,[],none,True
+60164,mixed,unclear,[],none,False
+60220,negative,unclear,['acne'],severe,False
+60238,positive,full,[],none,False
+60369,mixed,unclear,[],none,False
+60441,negative,unclear,"['fatigue', 'depression']",severe,False
+60459,positive,full,[],none,False
+60461,mixed,partial,[],none,False
+60574,positive,full,[],none,False
+60607,negative,unclear,[],none,False
+60665,mixed,unclear,[],none,False
+60720,mixed,unclear,[],none,False
+60781,mixed,unclear,[],none,False
+60848,negative,unclear,[],none,False
+60863,positive,full,[],none,False
+60877,mixed,unclear,[],none,False
+60878,negative,none,[],none,False
+60881,negative,unclear,[],none,False
+60928,negative,none,[],none,False
+60997,mixed,partial,[],none,False
+61132,positive,full,[],none,False
+61149,mixed,full,['constipation'],moderate,False
+61195,negative,none,[],none,False
+61221,positive,full,[],none,False
+61275,mixed,unclear,[],none,False
+61335,mixed,unclear,[],none,False
+61408,negative,unclear,[],none,False
+61420,mixed,unclear,[],none,False
+61471,negative,none,"['nausea', 'dry mouth', 'low mood']",severe,True
+61504,mixed,unclear,['jaw pain'],mild,False
+61509,positive,partial,[],none,False
+61531,positive,unclear,[],none,False
+61561,positive,full,[],none,False
+61575,mixed,unclear,[],none,False
+61605,positive,full,[],none,False
+61636,negative,partial,"['fatigue', 'emotional blunting']",moderate,False
+61873,mixed,unclear,[],none,False
+61912,mixed,unclear,[],none,False
+61960,positive,unclear,[],none,False
+61971,positive,full,[],none,False
+61976,positive,unclear,[],none,False
+62019,positive,full,[],none,False
+62041,mixed,unclear,[],none,False
+62085,positive,full,[],none,False
+62100,positive,full,[],none,False
+62145,mixed,full,['overheating'],mild,False
+62180,positive,full,[],none,False
+62241,mixed,unclear,[],none,False
+62256,positive,full,[],none,False
+62323,positive,full,[],none,False
+62328,mixed,partial,['low libido'],moderate,False
+62401,positive,full,[],none,False
+62404,positive,unclear,[],none,False
+62433,mixed,partial,['insomnia'],moderate,False
+62507,negative,none,[],none,False
+62671,positive,full,[],none,False
+62675,mixed,unclear,[],none,False
+62687,positive,full,[],none,False
+62708,mixed,full,['weight gain'],moderate,False
+62724,positive,full,[],none,False
+62743,positive,unclear,[],none,False
+62807,mixed,unclear,[],none,False
+62813,mixed,partial,[],none,False
+62823,positive,full,[],none,False
+62834,positive,full,[],none,False
+62868,negative,partial,['hypotension'],moderate,False
+63021,positive,full,[],none,False
+63039,positive,full,[],none,False
+63083,positive,full,[],none,False
+63098,mixed,unclear,[],none,False
+63243,mixed,unclear,[],none,False
+63334,mixed,unclear,[],none,False
+63346,negative,unclear,['skin irritation'],moderate,False
+63348,positive,full,[],none,False
+63366,mixed,unclear,[],none,False
+63380,negative,none,"['burning', 'pain']",severe,False
+63427,positive,full,[],none,False
+63463,mixed,unclear,['peeling'],mild,False
+63469,mixed,unclear,[],none,False
+63596,mixed,unclear,"['dryness', 'irritation']",moderate,False
+63649,negative,none,"['burning', 'pain', 'worsened acne']",severe,False
+63655,mixed,unclear,[],none,False
+63660,negative,unclear,"['redness', 'flaking', 'inflammation']",moderate,False
+63679,mixed,unclear,[],none,False
+63734,positive,partial,[],none,False
+63735,mixed,unclear,[],none,False
+63799,mixed,unclear,[],none,False
+63836,positive,unclear,[],none,False
+63855,positive,full,[],none,False
+63921,mixed,unclear,[],none,False
+63979,negative,none,[],none,False
+64023,positive,full,[],none,False
+64046,positive,full,[],none,False
+64109,mixed,unclear,[],none,False
+64124,negative,none,"['fatigue', 'nausea']",mild,True
+64164,mixed,unclear,[],none,False
+64184,positive,partial,['insomnia'],mild,False
+64213,positive,full,[],none,False
+64231,mixed,partial,['emotional blunting'],mild,False
+64247,positive,full,[],none,False
+64279,negative,none,[],none,False
+64406,mixed,unclear,[],none,False
+64444,mixed,partial,[],none,False
+64479,mixed,unclear,[],none,False
+64515,positive,unclear,[],none,False
+64581,positive,unclear,[],none,False
+64660,positive,unclear,[],none,False
+64692,mixed,unclear,[],none,False
+64701,negative,none,['panic attack'],severe,False
+64792,mixed,unclear,[],none,False
+64910,negative,partial,['insomnia'],severe,False
+64916,mixed,unclear,[],none,False
+64924,positive,full,[],none,False
+64976,positive,full,['increased anxiety'],mild,False
+65027,positive,unclear,[],none,False
+65088,mixed,unclear,['high blood pressure'],moderate,False
+65125,positive,unclear,['dry mouth'],mild,False
+65136,mixed,unclear,[],none,False
+65158,negative,partial,[],none,False
+65200,mixed,unclear,[],none,False
+65239,negative,unclear,"['dizziness', 'headache', 'fatigue']",severe,False
+65289,negative,none,['skin breakouts'],moderate,False
+65301,positive,full,[],none,False
+65321,negative,unclear,['nausea'],moderate,False
+65537,negative,unclear,"['palpitations', 'weakness', 'hot flashes']",moderate,False
+65628,mixed,unclear,[],none,False
+65646,mixed,unclear,[],none,False
+65661,positive,full,[],none,False
+65678,positive,full,[],none,False
+65680,positive,unclear,[],none,False
+65763,mixed,unclear,[],none,False
+65838,positive,full,[],none,False
+65854,positive,full,[],none,False
+65861,mixed,unclear,[],none,False
+65888,mixed,unclear,[],none,False
+65934,mixed,unclear,[],none,False
+65956,positive,full,[],none,False
+66030,mixed,unclear,[],none,False
+66074,positive,full,[],none,False
+66161,mixed,full,[],none,False
+66195,mixed,unclear,[],none,False
+66233,positive,unclear,[],none,False
+66316,mixed,unclear,[],none,False
+66375,mixed,unclear,[],none,False
+66389,mixed,unclear,[],none,False
+66431,mixed,partial,[],none,False
+66484,negative,unclear,[],none,False
+66526,mixed,unclear,[],none,False
+66552,negative,unclear,[],none,False
+66561,negative,unclear,['weight gain'],severe,False
+66599,positive,full,[],none,False
+66683,mixed,unclear,[],none,False
+66690,negative,unclear,['drowsiness'],moderate,False
+66714,positive,full,[],none,False
+66752,mixed,partial,[],none,False
+66798,positive,full,[],none,False
+66854,mixed,unclear,[],none,False
+66879,positive,full,[],none,False
+66983,positive,full,[],none,False
+67116,negative,unclear,['constipation'],moderate,False
+67143,positive,unclear,[],none,False
+67177,negative,unclear,['sores'],moderate,False
+67208,negative,unclear,['sour stomach'],mild,False
+67212,mixed,unclear,[],none,False
+67240,mixed,unclear,[],none,False
+67276,positive,unclear,[],none,False
+67277,negative,none,[],none,False
+67299,negative,none,[],none,False
+67301,negative,unclear,"['stomach pain', 'cramps']",moderate,False
+67310,positive,full,[],none,False
+67354,mixed,unclear,[],none,False
+67372,mixed,unclear,[],none,False
+67479,positive,full,[],none,False
+67508,mixed,unclear,[],none,False
+67628,negative,unclear,[],none,False
+67700,positive,full,[],none,False
+67712,positive,unclear,[],none,False
+67723,mixed,unclear,[],none,False
+67739,positive,full,[],none,False
+68036,positive,full,[],none,False
+68064,positive,unclear,[],none,False
+68116,mixed,unclear,[],none,False
+68199,positive,full,[],none,False
+68223,mixed,unclear,[],none,False
+68285,mixed,unclear,[],none,False
+68289,mixed,unclear,[],none,False
+68422,mixed,unclear,[],none,False
+68560,positive,full,['intense hunger'],mild,False
+68629,positive,full,[],none,False
+68685,negative,unclear,"['heavy bleeding', 'cramps', 'mood swings', 'low libido']",severe,False
+68700,negative,none,['heavy bleeding'],severe,False
+68807,positive,unclear,[],none,False
+68819,negative,unclear,['low blood sugar'],severe,False
+68824,negative,none,"['tremors', 'hair loss', 'headache', 'nausea']",severe,False
+68826,negative,unclear,[],none,False
+68829,negative,unclear,['heavy bleeding'],severe,False
+68867,positive,full,[],none,False
+68927,negative,none,['bleeding'],severe,False
+68974,negative,unclear,['heavy bleeding'],moderate,False
+68980,mixed,unclear,['injection site soreness'],mild,False
+69037,positive,unclear,[],none,False
+69115,negative,none,[],none,True
+69117,mixed,unclear,[],none,False
+69191,mixed,unclear,[],none,False
+69211,mixed,full,"['stomach bloating', 'hair loss']",moderate,False
+69301,positive,full,[],none,False
+69330,positive,full,[],none,False
+69332,negative,unclear,['restless legs'],severe,False
+69375,positive,full,[],none,False
+69506,positive,full,[],none,False
+69520,negative,none,[],none,False
+69536,mixed,unclear,[],none,False
+69578,positive,full,[],none,False
+69595,positive,full,[],none,False
+69600,negative,unclear,[],none,False
+69711,positive,unclear,[],none,False
+69810,negative,unclear,[],none,False
+69843,positive,full,[],none,False
+69960,mixed,unclear,[],none,False
+69967,positive,unclear,[],none,False
+69985,positive,full,['morning sickness'],mild,False
+70103,mixed,unclear,[],none,False
+70245,mixed,unclear,[],none,False
+70331,negative,unclear,[],none,False
+70359,positive,partial,[],none,False
+70376,positive,full,[],none,False
+70406,positive,full,[],none,False
+70561,positive,full,[],none,False
+70647,positive,full,[],none,False
+70704,positive,full,[],none,False
+70775,negative,unclear,[],none,False
+70784,positive,full,[],none,False
+70804,positive,full,[],none,False
+70805,mixed,partial,[],none,False
+70830,negative,unclear,['stomach pain'],severe,False
+70846,mixed,unclear,[],none,False
+70891,negative,unclear,"['abdominal pain', 'anxiety']",moderate,False
+70989,negative,none,[],none,False
+71018,mixed,partial,[],none,False
+71034,positive,unclear,[],none,False
+71078,negative,partial,[],none,False
+71097,mixed,unclear,[],none,False
+71102,positive,partial,[],none,False
+71145,positive,full,[],none,False
+71258,mixed,unclear,[],none,False
+71314,negative,none,"['urinary tract infections', 'migraines']",moderate,False
+71334,positive,full,[],none,False
+71343,mixed,unclear,[],none,False
+71353,negative,unclear,['crying spells'],moderate,False
+71371,negative,none,['mood swings'],moderate,False
+71375,negative,unclear,"['weight gain', 'low libido', 'lightheadedness']",moderate,False
+71378,mixed,unclear,[],none,False
+71441,mixed,unclear,[],none,False
+71548,mixed,unclear,[],none,False
+71553,positive,partial,[],none,False
+71626,mixed,unclear,[],none,False
+71658,mixed,unclear,[],none,False
+71663,positive,full,[],none,False
+71684,mixed,unclear,[],none,False
+71715,positive,full,[],none,False
+71723,mixed,unclear,[],none,False
+71732,positive,full,[],none,False
+71736,negative,unclear,[],none,False
+71785,positive,full,[],none,False
+71795,positive,full,[],none,False
+71998,negative,unclear,[],none,False
+72021,positive,full,[],none,False
+72047,mixed,partial,[],none,False
+72095,positive,full,[],none,False
+72106,negative,none,[],none,False
+72143,mixed,unclear,[],none,False
+72149,mixed,unclear,[],none,False
+72154,positive,full,[],none,False
+72161,positive,full,[],none,False
+72191,mixed,full,"['dizziness', 'agitation']",moderate,False
+72202,positive,full,[],none,False
+72204,positive,full,[],none,False
+72251,mixed,unclear,[],none,False
+72279,negative,partial,[],none,False
+72323,negative,unclear,['itching'],moderate,False
+72360,mixed,unclear,[],none,False
+72433,positive,full,[],none,False
+72438,mixed,unclear,[],none,False
+72447,positive,full,[],none,False
+72458,positive,full,[],none,False
+72499,mixed,unclear,[],none,False
+72551,mixed,unclear,[],none,False
+72763,negative,unclear,[],none,False
+72782,negative,unclear,"['weight gain', 'bloating']",moderate,True
+72883,positive,full,[],none,False
+72912,negative,none,[],none,False
+72945,positive,unclear,[],none,False
+73015,negative,unclear,"['mood swings', 'prolonged bleeding']",moderate,False
+73016,mixed,unclear,['weight gain'],moderate,False
+73034,mixed,unclear,['anxiety'],mild,False
+73064,negative,unclear,['migraines'],moderate,False
+73077,mixed,unclear,[],none,False
+73081,negative,unclear,"['stomach cramps', 'nausea', 'gas']",mild,True
+73111,mixed,unclear,[],none,False
+73139,positive,unclear,[],none,False
+73224,mixed,unclear,['acne'],mild,False
+73238,negative,unclear,"['anxiety', 'migraines', 'loss of appetite']",moderate,False
+73285,positive,full,[],none,False
+73404,positive,full,['low libido'],mild,False
+73470,positive,full,[],none,True
+73487,negative,unclear,[],none,False
+73491,mixed,unclear,[],none,False
+73498,positive,full,[],none,False
+73511,negative,unclear,['prolonged bleeding'],moderate,True
+73518,positive,full,[],none,False
+73642,mixed,unclear,"['nausea', 'decreased appetite']",mild,False
+73662,mixed,unclear,[],none,False
+73668,mixed,unclear,['headaches'],mild,True
+73682,positive,full,[],none,False
+73879,negative,unclear,[],none,False
+73889,negative,unclear,"['emotional changes', 'weight gain']",moderate,False
+74087,mixed,unclear,[],none,False
+74144,mixed,unclear,"['dry mouth', 'nausea']",mild,False
+74145,mixed,unclear,[],none,False
+74161,mixed,unclear,[],none,False
+74194,positive,unclear,[],none,False
+74347,negative,unclear,['breakthrough bleeding'],moderate,False
+74357,mixed,unclear,[],none,False
+74369,mixed,unclear,[],none,False
+74464,negative,none,"['mood swings', 'acne']",severe,True
+74470,mixed,unclear,[],none,False
+74539,negative,unclear,"['mood swings', 'bleeding', 'breast enlargement']",severe,False
+74654,mixed,partial,[],none,False
+74681,mixed,unclear,[],none,False
+74790,negative,partial,[],none,False
+74905,mixed,unclear,[],none,False
+74935,negative,none,"['headache', 'neck pain']",severe,True
+75077,negative,unclear,['flu-like symptoms'],moderate,False
+75121,positive,full,[],none,False
+75142,mixed,unclear,[],none,False
+75152,positive,full,[],none,False
+75264,mixed,unclear,[],none,False
+75328,positive,full,[],none,False
+75436,negative,none,"['vomiting', 'confusion']",severe,False
+75441,positive,unclear,[],none,False
+75444,positive,unclear,[],none,False
+75452,positive,full,[],none,False
+75481,mixed,unclear,[],none,False
+75508,mixed,unclear,[],none,False
+75531,mixed,partial,['unspecified side effects'],severe,False
+75610,mixed,unclear,[],none,False
+75737,mixed,unclear,[],none,False
+75775,negative,none,[],none,False
+75824,mixed,unclear,[],none,False
+75842,positive,full,[],none,False
+75846,mixed,unclear,[],none,False
+75886,mixed,partial,[],none,False
+75899,mixed,unclear,[],none,False
+75906,mixed,unclear,[],none,False
+75947,positive,full,[],none,False
+76008,negative,unclear,"['weight gain', 'swelling', 'fluid retention']",moderate,False
+76065,mixed,unclear,[],none,False
+76201,positive,full,[],none,False
+76249,negative,full,['diarrhea'],mild,False
+76390,positive,partial,[],none,False
+76438,positive,full,[],none,False
+76547,negative,none,[],none,False
+76574,negative,none,['weight gain'],mild,False
+76581,positive,full,[],none,False
+76635,mixed,unclear,[],none,False
+76812,negative,none,[],none,False
+76814,mixed,full,[],none,False
+76943,mixed,unclear,['dizziness'],mild,False
+76962,positive,full,[],none,False
+76963,negative,none,"['weight gain', 'dizziness', 'fatigue']",moderate,False
+77011,mixed,unclear,[],none,False
+77096,negative,none,"['dizziness', 'lethargy']",severe,True
+77163,positive,full,[],none,False
+77181,positive,full,[],none,False
+77240,positive,full,[],none,False
+77251,mixed,unclear,['difficulty waking'],moderate,False
+77524,mixed,partial,[],none,False
+77539,mixed,full,['diarrhea'],moderate,False
+77617,mixed,unclear,[],none,False
+77618,mixed,unclear,[],none,False
+77630,mixed,unclear,[],none,False
+77644,mixed,unclear,[],none,False
+77697,mixed,full,[],none,False
+77711,mixed,unclear,[],none,False
+77719,mixed,partial,[],none,False
+77720,positive,full,[],none,False
+77748,negative,unclear,"['disorientation', 'dizziness', 'drowsiness']",moderate,False
+77773,mixed,unclear,"['dizziness', 'rapid heartbeat']",mild,False
+77908,mixed,unclear,[],none,False
+77925,mixed,partial,[],none,False
+77930,positive,unclear,[],none,False
+77947,positive,full,[],none,False
+77963,negative,none,[],none,False
+77965,mixed,unclear,[],none,False
+78026,negative,unclear,['weight gain'],severe,True
+78101,positive,full,[],none,False
+78134,mixed,partial,[],none,False
+78224,positive,full,[],none,False
+78283,negative,unclear,['mouth sores'],mild,False
+78336,positive,unclear,['breast enlargement'],mild,False
+78342,mixed,full,[],none,False
+78421,positive,full,[],none,False
+78505,mixed,unclear,[],none,False
+78565,positive,unclear,[],none,False
+78569,mixed,full,[],none,False
+78570,positive,full,[],none,False
+78637,negative,none,[],none,False
+78639,positive,full,[],none,False
+78684,mixed,unclear,[],none,False
+78809,negative,none,[],none,False
+78894,mixed,unclear,[],none,False
+79128,positive,full,[],none,False
+79131,negative,unclear,[],severe,False
+79159,positive,full,[],none,False
+79174,mixed,unclear,[],none,False
+79215,negative,unclear,[],severe,False
+79268,mixed,unclear,[],none,False
+79279,positive,unclear,[],none,False
+79371,mixed,unclear,[],none,False
+79387,mixed,full,[],none,False
+79451,positive,full,[],none,False
+79454,mixed,unclear,[],none,False
+79549,mixed,full,"['cramping', 'headache', 'bloating', 'constipation', 'nausea']",moderate,False
+79575,positive,unclear,['stomach ache'],mild,False
+79634,mixed,unclear,[],none,False
+79649,mixed,unclear,[],none,False
+79665,positive,full,[],none,False
+79749,negative,none,"['rash', 'breathing difficulty', 'joint pain']",severe,True
+79829,mixed,unclear,[],none,False
+79906,positive,full,[],none,False
+79929,mixed,unclear,[],none,False
+79936,positive,full,[],none,True
+80034,positive,full,[],none,False
+80066,negative,none,[],none,False
+80070,negative,none,[],none,False
+80074,negative,none,[],none,False
+80080,negative,partial,[],none,False
+80113,positive,full,[],none,False
+80138,mixed,unclear,[],none,False
+80142,positive,full,[],none,False
+80147,mixed,unclear,[],none,False
+80208,positive,full,[],none,False
+80237,negative,none,[],none,False
+80244,positive,full,[],none,False
+80266,mixed,unclear,[],none,False
+80321,negative,unclear,[],none,False
+80380,positive,full,[],none,False
+80397,negative,unclear,[],none,False
+80408,negative,none,[],none,False
+80411,mixed,unclear,[],none,False
+80437,negative,none,[],none,False
+80454,negative,none,"['leg pain', 'sinus problems', 'sleeplessness']",severe,False
+80466,positive,full,[],none,False
+80507,positive,full,[],none,False
+80531,mixed,unclear,[],none,False
+80548,positive,full,[],none,False
+80634,mixed,unclear,[],none,False
+80656,mixed,unclear,[],none,False
+80665,positive,full,[],none,False
+80721,negative,none,[],none,False
+80725,positive,full,[],none,False
+80756,positive,full,[],none,False
+80800,mixed,full,"['tinnitus', 'hearing problems']",moderate,True
+80895,negative,none,"['cramps', 'nausea', 'diarrhea']",severe,False
+80907,mixed,full,['diarrhea'],moderate,False
+80911,negative,none,[],none,False
+80955,mixed,unclear,[],none,False
+81005,positive,full,[],none,False
+81066,positive,full,[],none,False
+81079,positive,full,[],none,False
+81194,mixed,unclear,[],none,False
+81220,negative,unclear,[],none,False
+81263,mixed,unclear,"['acne', 'mood swings', 'crying spells']",moderate,False
+81355,positive,full,[],none,False
+81377,mixed,full,['weight gain'],mild,False
+81394,positive,full,[],none,False
+81558,positive,partial,[],none,False
+81631,positive,partial,[],mild,False
+81649,positive,full,['reduced appetite'],mild,False
+81666,positive,unclear,[],none,False
+81746,positive,unclear,[],none,False
+81811,positive,partial,[],none,False
+81825,negative,partial,[],none,False
+81910,positive,full,[],none,False
+81927,positive,partial,[],none,False
+81935,positive,full,[],none,True
+81951,mixed,partial,[],none,False
+82008,positive,full,[],none,False
+82134,positive,full,['nausea'],mild,False
+82154,mixed,unclear,[],none,False
+82184,positive,full,[],none,False
+82214,positive,partial,[],none,False
+82257,positive,full,['loss of appetite'],mild,False
+82328,positive,full,['dry mouth'],mild,False
+82339,positive,full,[],none,False
+82373,mixed,unclear,[],none,False
+82442,mixed,unclear,[],none,False
+82489,positive,full,[],none,False
+82494,mixed,unclear,['decreased appetite'],mild,False
+82547,positive,partial,[],none,False
+82649,positive,full,[],none,False
+82701,negative,none,"['worsened anxiety', 'depression', 'dark thoughts']",severe,False
+82813,mixed,unclear,[],none,False
+82821,mixed,unclear,[],none,False
+82849,positive,full,[],none,False
+82880,negative,full,"['sweating', 'facial redness']",moderate,True
+82916,positive,full,[],none,False
+82997,mixed,unclear,[],none,False
+83030,mixed,unclear,[],none,False
+83034,negative,unclear,['muscle tightness'],severe,False
+83075,positive,full,[],none,False
+83090,positive,full,[],none,False
+83142,positive,full,[],none,False
+83234,negative,none,['worsened anxiety'],severe,False
+83329,positive,partial,[],none,False
+83365,positive,full,[],none,False
+83530,negative,unclear,['hives'],severe,False
+83543,negative,none,"['hives', 'itching']",moderate,False
+83701,mixed,unclear,[],none,False
+83732,negative,none,[],none,False
+83781,positive,full,[],none,False
+83883,mixed,unclear,[],none,False
+83893,negative,unclear,"['nausea', 'vomiting', 'fatigue', 'dizziness', 'hot flashes']",moderate,False
+83987,negative,unclear,['acne'],moderate,False
+84006,mixed,full,"['nausea', 'vomiting']",moderate,False
+84083,mixed,unclear,['headaches'],moderate,False
+84177,negative,none,['acne'],mild,False
+84270,mixed,unclear,[],none,False
+84271,negative,none,['mood swings'],moderate,False
+84284,positive,full,[],none,False
+84323,mixed,unclear,[],none,False
+84372,negative,unclear,['spotting'],mild,False
+84396,negative,none,"['anxiety', 'dizziness']",severe,False
+84464,mixed,unclear,"['increased appetite', 'low libido']",mild,False
+84527,positive,full,[],none,False
+84542,positive,full,[],none,False
+84619,mixed,full,['weight gain'],moderate,False
+84630,negative,partial,"['cramps', 'mood changes', 'fatigue', 'headaches', 'dry skin']",moderate,False
+84632,mixed,unclear,[],none,False
+84696,negative,unclear,['pulmonary embolism'],severe,True
+84786,mixed,unclear,['hypoglycemia'],moderate,False
+84981,positive,full,[],none,False
+84994,mixed,unclear,[],none,False
+85072,mixed,full,[],none,False
+85164,positive,full,[],none,False
+85171,positive,full,['high blood pressure'],moderate,True
+85258,positive,full,[],none,False
+85379,positive,full,[],none,False
+85463,positive,full,"['nausea', 'irritability']",mild,False
+85466,mixed,unclear,[],none,False
+85515,positive,full,[],none,False
+85587,mixed,unclear,[],none,False
+85730,mixed,unclear,[],none,False
+85758,mixed,full,['bleeding'],mild,False
+85860,positive,full,[],none,False
+85888,mixed,unclear,[],none,False
+85937,positive,full,[],none,False
+85971,positive,full,[],none,False
+85976,mixed,unclear,"['hair loss', 'mood swings']",moderate,False
+86096,mixed,unclear,[],none,False
+86127,mixed,unclear,[],none,False
+86140,negative,unclear,['vomiting'],moderate,True
+86143,mixed,unclear,[],none,False
+86247,mixed,unclear,[],none,False
+86258,mixed,unclear,[],none,False
+86357,mixed,full,[],none,False
+86403,mixed,unclear,[],none,False
+86410,negative,full,['excessive thirst'],severe,False
+86498,mixed,unclear,[],none,False
+86636,positive,full,[],none,False
+86640,positive,full,[],none,False
+86730,mixed,unclear,[],none,False
+86743,negative,unclear,"['dizziness', 'cough']",severe,False
+86787,mixed,unclear,[],none,False
+87032,positive,full,[],none,False
+87065,negative,none,[],none,False
+87097,positive,full,[],none,False
+87109,negative,partial,[],none,False
+87226,positive,full,['loss of appetite'],mild,False
+87300,mixed,unclear,[],none,False
+87318,negative,none,[],none,False
+87332,mixed,unclear,['irregular periods'],mild,False
+87437,mixed,unclear,[],none,False
+87487,negative,none,[],none,False
+87515,positive,full,[],none,False
+87543,mixed,unclear,[],none,False
+87547,mixed,unclear,[],none,False
+87558,negative,none,[],none,False
+87693,negative,unclear,['high blood pressure'],moderate,False
+87711,positive,full,[],none,False
+87744,positive,full,[],none,False
+87775,positive,partial,[],none,False
+87817,positive,full,[],none,False
+87839,negative,none,[],none,False
+87845,positive,full,[],none,False
+87859,mixed,unclear,[],none,False
+87864,mixed,unclear,[],none,False
+87865,mixed,unclear,[],none,False
+87866,negative,none,"['sores', 'blisters', 'burning', 'itching']",severe,True
+87894,mixed,unclear,[],none,False
+87904,positive,unclear,[],none,False
+87912,negative,unclear,[],moderate,False
+87918,negative,unclear,['feeling sick'],moderate,False
+87933,negative,none,"['stomach pain', 'back pain']",severe,False
+87962,negative,none,[],none,False
+88037,positive,full,['yeast infection'],mild,False
+88066,mixed,unclear,[],none,False
+88075,mixed,full,"['flu-like symptoms', 'fever']",severe,False
+88089,mixed,unclear,[],none,False
+88100,mixed,full,[],none,False
+88122,positive,full,[],none,False
+88123,mixed,full,"['nausea', 'red spots on skin']",moderate,False
+88182,positive,full,[],none,False
+88250,mixed,full,['diarrhea'],moderate,False
+88260,mixed,unclear,[],none,False
+88325,mixed,unclear,[],none,False
+88375,positive,full,[],none,False
+88476,negative,unclear,['depression'],severe,False
+88628,negative,unclear,[],none,False
+88700,mixed,partial,"['cough', 'sore throat', 'headache']",moderate,False
+88772,positive,full,[],none,False
+88814,mixed,unclear,[],none,False
+88854,mixed,full,[],none,False
+88858,mixed,unclear,[],none,False
+88879,mixed,unclear,[],none,False
+88901,positive,full,[],none,False
+88986,positive,full,[],none,False
+89000,mixed,partial,['migraine headaches'],moderate,False
+89086,positive,full,[],none,False
+89093,mixed,unclear,[],none,False
+89095,negative,unclear,[],none,True
+89105,mixed,unclear,[],none,False
+89106,negative,none,['confusion between dreams and reality'],severe,False
+89228,negative,unclear,"['loss of appetite', 'zombie-like feeling']",moderate,False
+89251,positive,full,[],none,False
+89352,mixed,unclear,[],none,False
+89353,positive,full,[],none,False
+89500,positive,full,[],none,False
+89600,positive,full,[],none,False
+89613,mixed,unclear,[],none,False
+89630,mixed,unclear,[],none,False
+89648,mixed,unclear,[],none,False
+89655,negative,unclear,[],none,False
+89779,positive,full,[],none,False
+89856,positive,full,[],none,False
+89932,positive,full,[],none,False
+89984,positive,full,['weight gain'],moderate,False
+90051,positive,full,[],none,False
+90102,negative,none,"['knee swelling', 'stiffness']",moderate,False
+90205,mixed,unclear,[],none,False
+90213,mixed,unclear,[],none,False
+90230,negative,none,[],none,False
+90340,mixed,unclear,[],none,False
+90375,positive,full,[],none,False
+90380,positive,full,[],none,False
+90444,negative,none,[],none,False
+90771,positive,full,[],none,False
+90801,negative,unclear,[],none,False
+90812,negative,none,[],none,False
+90890,positive,full,[],none,False
+90954,mixed,unclear,[],none,False
+90976,mixed,unclear,[],none,False
+90981,positive,full,[],none,False
+91011,mixed,unclear,[],none,False
+91083,mixed,unclear,[],none,False
+91090,negative,none,[],none,False
+91192,mixed,unclear,[],none,False
+91274,positive,full,[],none,False
+91342,positive,full,"['overheated feeling', 'increased hunger', 'drowsiness']",mild,False
+91369,negative,none,"['swelling', 'redness', 'joint pain']",severe,True
+91381,mixed,unclear,[],none,False
+91391,negative,unclear,['joint pain'],moderate,False
+91409,negative,unclear,"['stiffness', 'soreness in hands']",mild,False
+91413,mixed,unclear,[],none,False
+91431,mixed,unclear,[],none,False
+91433,negative,none,['joint pain'],severe,False
+91483,negative,partial,"['hot flashes', 'joint pain']",severe,False
+91594,mixed,unclear,[],none,False
+91611,positive,unclear,[],none,False
+91692,mixed,partial,[],none,False
+91839,mixed,unclear,[],none,False
+91878,negative,unclear,"['grogginess', 'dizziness']",moderate,False
+91959,positive,full,[],none,False
+91973,positive,full,[],none,False
+92102,positive,unclear,[],none,False
+92302,mixed,full,[],none,False
+92317,mixed,unclear,[],none,False
+92322,positive,full,[],none,False
+92337,positive,full,[],none,False
+92439,negative,unclear,"['nausea', 'vomiting', 'weight loss']",severe,False
+92478,positive,full,[],none,False
+92482,mixed,unclear,[],none,False
+92515,positive,full,[],none,False
+92610,negative,none,"['nausea', 'vomiting']",severe,False
+92641,negative,none,"['paranoia', 'constipation']",severe,True
+92680,mixed,unclear,[],none,False

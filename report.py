@@ -173,7 +173,7 @@ def failures(df, y, te, p, fields, lab, path, k=3, k_extract=2):
         mach = lab[[c + "_llm" for c in LABEL_FIELDS]].to_numpy()
         n_dis = ((hum != "") & (mach != "") & (hum != mach)).sum(axis=1)
         dis = lab.assign(n_dis=n_dis)[n_dis > 0].nlargest(k_extract, "n_dis")
-        extra = ("Extraction disagreement", "hand label vs LLM", f[f.id.isin(dis.id)], lab.set_index("id"))
+        extra = ("Extraction disagreement", "reference label vs LLM", f[f.id.isin(dis.id)], lab.set_index("id"))
     else:
         clash = f[((f.sentiment == "positive") & (f.rating <= 2)) | ((f.sentiment == "negative") & (f.rating >= 9))]
         extra = ("Sentiment vs rating clash", "LLM sentiment contradicts the stars (no hand labels yet)",
@@ -194,7 +194,7 @@ def failures(df, y, te, p, fields, lab, path, k=3, k_extract=2):
         out += [f"### {title}: {r.drugName} ({r.condition}), rating {r.rating:.0f}", f"_{sub}_", "", _quote(r.review), ""]
         if labels is not None:
             h = labels.loc[r.id]
-            out += ["| field | human | LLM |", "|---|---|---|"]
+            out += ["| field | reference | LLM |", "|---|---|---|"]
             out += [f"| {c} | {h[c + '_human'] or '—'} | {h[c + '_llm'] or '—'} |" for c in LABEL_FIELDS]
         else:
             out.append(_fields(r))

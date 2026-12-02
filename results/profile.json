@@ -1,0 +1,70 @@
+{
+  "hypotheses": [
+    {
+      "statement": "Longer, more detailed reviews skew negative because patients who have bad experiences write more about side effects and failed treatments.",
+      "how_to_test": "Compute review word count and compare low_rating rate across length deciles; run a point-biserial correlation and a logistic regression of low_rating on log length."
+    },
+    {
+      "statement": "Some drugs are consistently rated low, so drug-level context (target rate from other reviews of the same drug) predicts low ratings beyond the review text.",
+      "how_to_test": "Compute out-of-fold mean low_rating per drugName (with smoothing) and check its AUC on held-out rows; compare with a text-only model."
+    },
+    {
+      "statement": "Conditions differ in baseline satisfaction (for example birth control and acne lower, HIV and migraine higher), so condition frequency and identity carry signal.",
+      "how_to_test": "Group by condition, compute low_rating rate with confidence intervals, and run a chi-square test of independence for the top 20 conditions."
+    },
+    {
+      "statement": "Rating behaviour drifts over time: the mix of drugs and reviewer expectations change, so the low-rating rate differs by year.",
+      "how_to_test": "Plot low_rating rate by year of date with bootstrap intervals; fit a logistic regression on date fraction and test whether the trend survives controlling for drugName."
+    },
+    {
+      "statement": "Reviews that mention prior treatments, switching or stopping (tried, switched, quit) signal dissatisfaction and are more often low-rated.",
+      "how_to_test": "Count switching/stopping keywords with a regex and compare the low_rating rate for zero versus one or more mentions with a two-proportion z-test."
+    },
+    {
+      "statement": "Emphatic writing (exclamation marks, capital letters) occurs at both extremes but is more frequent in strongly negative reviews.",
+      "how_to_test": "Compute uppercase ratio and exclamation count, then compare their distributions by class with Mann-Whitney U and check non-linear effects with a gradient boosted model."
+    }
+  ],
+  "features": [
+    {
+      "name": "review_word_count",
+      "rationale": "Review length is a structural signal that bag-of-words models do not capture; negative experiences tend to be longer.",
+      "code": "def feature(df):\n    return df['review'].fillna('').str.split().str.len().astype(float)"
+    },
+    {
+      "name": "uppercase_ratio",
+      "rationale": "Share of capital letters captures shouting and emphasis, common in angry reviews.",
+      "code": "def feature(df):\n    s = df['review'].fillna('')\n    return (s.str.count(r'[A-Z]') / (s.str.len() + 1)).astype(float)"
+    },
+    {
+      "name": "exclamation_count",
+      "rationale": "Exclamation marks measure emotional intensity independent of vocabulary.",
+      "code": "def feature(df):\n    return df['review'].fillna('').str.count('!').astype(float)"
+    },
+    {
+      "name": "drug_review_count",
+      "rationale": "Drug-level popularity: heavily reviewed drugs (common contraceptives, antibiotics) have different rating distributions than rare ones.",
+      "code": "def feature(df):\n    return df.groupby('drugName')['review'].transform('size').astype(float)"
+    },
+    {
+      "name": "condition_frequency",
+      "rationale": "Share of dataset reviews belonging to the same condition (missing treated as its own group) gives condition-level context.",
+      "code": "def feature(df):\n    c = df['condition'].fillna('NA')\n    return c.map(c.value_counts(normalize=True)).astype(float)"
+    },
+    {
+      "name": "length_vs_drug_mean",
+      "rationale": "Review length relative to the average for that drug separates unusually detailed reviews from typical ones for the same drug.",
+      "code": "def feature(df):\n    w = df['review'].fillna('').str.split().str.len().astype(float)\n    return (w - w.groupby(df['drugName']).transform('mean')).astype(float)"
+    },
+    {
+      "name": "date_fraction_year",
+      "rationale": "Continuous time captures drift in rating behaviour and drug mix across years.",
+      "code": "def feature(df):\n    d = df['date']\n    return (d.dt.year + d.dt.dayofyear / 366.0).astype(float)"
+    },
+    {
+      "name": "switching_mentions",
+      "rationale": "Counts of words about trying, switching, stopping or quitting treatments indicate prior failure or discontinuation.",
+      "code": "def feature(df):\n    s = df['review'].fillna('').str.lower()\n    return s.str.count(r'\\b(?:tried|switched|stopped|quit|discontinu\\w*|instead|other pills?)\\b').astype(float)"
+    }
+  ]
+}

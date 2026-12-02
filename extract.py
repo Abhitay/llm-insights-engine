@@ -100,7 +100,10 @@ def extract(df, batch=BATCH):
     for i in range(0, len(df), batch):
         part = df.iloc[i:i + batch]
         text = "\n\n".join(f"[id={r.id}] {r.review[:MAX_CHARS]}" for r in part.itertuples())
-        out = llm.ask(EXTRACT_PROMPT.format(reviews=text), system=EXTRACT_SYSTEM, schema=ExtractBatch)
+        try:
+            out = llm.ask(EXTRACT_PROMPT.format(reviews=text), system=EXTRACT_SYSTEM, schema=ExtractBatch)
+        except llm.Pending:  # answered by the next bridge round (see bridge.py)
+            continue
         wanted = set(part.id)
         records += [r.model_dump() for r in out.reviews if r.id in wanted]
     fields = pd.DataFrame(records, columns=list(ReviewFields.model_fields)).drop_duplicates("id")

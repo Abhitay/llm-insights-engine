@@ -58,81 +58,76 @@ Outputs in `results/`: `metrics.json` (every headline number), `report.md`, `fai
 
 ## Results
 
-_Placeholders until the first real run. Every number here will be copied from `results/metrics.json`._
+One full run on the first 2,000 reviews of the 5,000-review working sample (1,600 train / 400 holdout, 106 holdout positives, base rate 26.6%; reviews 2008-02-25 to 2017-12-10). Every number is copied from `results/metrics.json` by script. AUC intervals are holdout bootstraps; Δ is a paired bootstrap, and P>0 is the share of resamples where the rung helped.
 
-**full_text** (kept proposed features: —)
+**full_text** (kept proposed features: `prop:review_word_count`, `prop:length_vs_drug_mean`, `prop:switching_mentions`)
 
-| rung | holdout AUC [95% CI] | Δ AUC vs previous (P>0) | holdout PR-AUC [95% CI] | verdict | tokens per +0.01 AUC |
+| rung | holdout AUC [95% CI] | Δ AUC vs previous (P>0) | holdout PR-AUC [95% CI] | verdict | est. tokens per +0.01 AUC |
 |---|---|---|---|---|---|
-| tabular (condition, drug, year, month) | — [—, —] | | — [—, —] | | |
-| + TF-IDF (1-2 grams, 3K terms) | — [—, —] | — (P>0 = —) | — [—, —] | — | |
-| + embeddings (PCA 64) | — [—, —] | — (P>0 = —) | — [—, —] | — | — |
-| + LLM-extracted fields | — [—, —] | — (P>0 = —) | — [—, —] | — | — |
-| + LLM-proposed features | — [—, —] | — (P>0 = —) | — [—, —] | — | — |
+| tabular (condition, drug, year, month) | 0.679 [0.615, 0.734] |  | 0.466 [0.379, 0.559] |  |  |
+| + TF-IDF (1-2 grams, 3K terms) | 0.802 [0.747, 0.853] | +0.123 (P>0 = 1.00) | 0.649 [0.554, 0.742] | lift |  |
+| + embeddings (bge-small, PCA 64) | 0.902 [0.869, 0.932] | +0.099 (P>0 = 1.00) | 0.787 [0.716, 0.852] | lift | 21,855 |
+| + LLM-extracted fields | 0.961 [0.944, 0.976] | +0.059 (P>0 = 1.00) | 0.896 [0.845, 0.940] | lift | 56,395 |
+| + LLM-proposed features | 0.962 [0.947, 0.977] | +0.001 (P>0 = 0.71) | 0.901 [0.851, 0.942] | no detectable lift | 22,850 |
 
-**first_25_words** (kept proposed features: —)
+**first_25_words** (kept proposed features: none)
 
-| rung | holdout AUC [95% CI] | Δ AUC vs previous (P>0) | holdout PR-AUC [95% CI] | verdict | tokens per +0.01 AUC |
+| rung | holdout AUC [95% CI] | Δ AUC vs previous (P>0) | holdout PR-AUC [95% CI] | verdict | est. tokens per +0.01 AUC |
 |---|---|---|---|---|---|
-| tabular | — [—, —] | | — [—, —] | | |
-| + TF-IDF | — [—, —] | — (P>0 = —) | — [—, —] | — | |
-| + embeddings | — [—, —] | — (P>0 = —) | — [—, —] | — | — |
-| + LLM-extracted fields | — [—, —] | — (P>0 = —) | — [—, —] | — | — |
-| + LLM-proposed features | — [—, —] | — (P>0 = —) | — [—, —] | — | — |
+| tabular (condition, drug, year, month) | 0.679 [0.615, 0.734] |  | 0.466 [0.379, 0.559] |  |  |
+| + TF-IDF (1-2 grams, 3K terms) | 0.745 [0.690, 0.799] | +0.065 (P>0 = 1.00) | 0.535 [0.441, 0.629] | lift |  |
+| + embeddings (bge-small, PCA 64) | 0.846 [0.803, 0.892] | +0.101 (P>0 = 1.00) | 0.700 [0.614, 0.779] | lift | 6,114 |
+| + LLM-extracted fields | 0.892 [0.853, 0.927] | +0.046 (P>0 = 1.00) | 0.782 [0.706, 0.853] | lift | 32,843 |
+| + LLM-proposed features | 0.892 [0.853, 0.927] | +0.000 (P>0 = 0.00) | 0.782 [0.706, 0.853] | no detectable lift | – |
 
-**Do LLM-extracted fields add anything over TF-IDF + embeddings?** — _(one plain sentence per
-framing, from the verdict column. If the verdict is `no detectable lift`, the sentence says that.)_
+**Do LLM-extracted fields add anything over TF-IDF + embeddings?** Yes, in both framings. On full text they add +0.059 AUC (+0.037 to +0.087); on the first 25 words, where the verdict is usually not stated yet, they still add +0.046 (+0.015 to +0.073). They are also the most expensive gain per AUC point. The LLM-proposed features do not earn their place: +0.001 on full text (P>0 = 0.71), and none were kept on the first 25 words.
 
-**Extraction reliability** (full text, hand-labeled rows from `data/labels.csv`)
+**Extraction reliability** (full text, 60 reference-labeled rows from `data/labels.csv`; the reference is a second model, not a person; see Caveats)
 
-| field | n | kappa [95% CI] | reliable (≥ 0.6) |
-|---|---|---|---|
-| sentiment | — | — [—, —] | — |
-| effectiveness | — | — [—, —] | — |
-| severity | — | — [—, —] | — |
-| discontinued | — | — [—, —] | — |
+| field | n | kappa [95% CI] | raw agreement | reliable (≥ 0.6) |
+|---|---|---|---|---|
+| sentiment | 60 | 0.89 [0.76, 0.97] | 93% | yes |
+| effectiveness | 60 | 0.82 [0.70, 0.94] | 88% | yes |
+| severity | 60 | 0.81 [0.69, 0.93] | 87% | yes |
+| discontinued | 60 | 0.95 [0.84, 1.00] | 98% | yes |
 
-Sensitivity, unreliable fields removed from the ladder: —.
-Emerging topics: —.
+Sensitivity run without unreliable fields: skipped, no field fell below kappa 0.6.
+Emerging topics (last 12 months, 397 reviews, vs the 1,603 before; z ≥ 2): **Monistat yeast infection burning** (4.7% → 8.3%, z = 2.87); **Gastrointestinal and systemic side effects** (6.6% → 10.6%, z = 2.7). With 12 topics tested, about one false flag in four runs is expected by chance.
+
+**How this run was produced.** No API key was used. Every `complete` call was answered by Claude running as Claude Code agents through the record-and-replay bridge in `bridge.py`: Claude Haiku for the batched field extraction (140 calls of 20 or 50 reviews), Claude Sonnet for the dataset profile, the 12 topic names and the report (14 calls). Each answer is stored with its model in `.bridge/answers/`; an extraction answer that skipped any review id was rejected and re-asked, so no rows are missing. Embeddings are `BAAI/bge-small-en-v1.5`, run locally. `python run.py --n 2000` replays the stored answers and reproduces these numbers.
 
 ## Where it breaks
 
-_To write after the first real run, from `results/failures.md`._ That file is generated by code, not
-hand-picked: the three most confident false positives and false negatives of the final full-text model
-on the holdout, plus two extraction failures (hand-label disagreements, or before labeling, reviews whose
-LLM sentiment contradicts the star rating). Each entry has the review, the model's probability, the LLM
-fields, and a blank _why_ line to fill in after reading. Summarize the recurring patterns here, with
-counts from the gallery, not guesses.
+From [`results/failures.md`](results/failures.md), which code picks (the most confident holdout misses of
+the final full-text model, plus extraction disagreements), not a hand-picked set:
+- **False positives are mid ratings with negative text.** All three are rated 5 or 6, just above the
+  `rating <= 4` cut, and read negative (one sentiment=negative, effectiveness=none). The model is
+  confident (P = 0.97 to 0.98) because the LLM fields say "unhappy"; the threshold, not the text, makes them
+  positives.
+- **False negatives are "it worked, but".** Rated 1 to 3, the reviews say the drug worked
+  (effectiveness=full or partial, sentiment=mixed) and then describe side effects or stopping. The model
+  leans on sentiment and effectiveness, so a low rating driven by side effects slips through (P = 0.02 to 0.03).
+- **Extraction disagreements are on adjacent levels.** Both gallery cases match on sentiment and
+  discontinued and differ one step on the ordinal fields (severity moderate vs severe; effectiveness none
+  vs unclear, partial vs full). Kappa treats these as full misses; a weighted kappa would be kinder.
 
-## Wiring `llm.py`
+## How `llm.py` is wired
 
-Replace the two stubs at the top of `llm.py`; nothing else changes. Example with the Anthropic SDK
-(`pip install anthropic`, key in `ANTHROPIC_API_KEY`):
+`complete` is a record-and-replay bridge, so the project runs without an API key:
 
-```python
-import anthropic
-
-client = anthropic.Anthropic()
-MODEL = "claude-opus-5-5"  # your call; the 350 extraction calls dominate cost
-
-
-def complete(prompt, system=None, schema=None):
-    kw = dict(model=MODEL, max_tokens=16000, messages=[{"role": "user", "content": prompt}])
-    if system:
-        kw["system"] = system
-    if schema:
-        r = client.messages.parse(**kw, output_format=schema)  # validated Pydantic object
-        if r.stop_reason == "refusal":
-            raise RuntimeError("model refused")
-        return r.parsed_output
-    r = client.messages.create(**kw)
-    return "".join(b.text for b in r.content if b.type == "text")
+```bash
+python run.py --n 2000                           # replays stored answers; unanswered requests go to .bridge/pending/
+python bridge.py status                          # what is pending, grouped by prompt
+python bridge.py batch --model haiku --size 12   # pending requests -> .bridge/batches/*.json
+# an LLM answers each batch file into <batch>.out.json (here: Claude Code agents, one per batch)
+python bridge.py ingest                          # checks each answer against its schema, and that no review id was dropped
+python run.py --n 2000                           # repeat until nothing is pending
 ```
 
-Embeddings come from a separate provider: any function that returns one vector per text works, e.g.
-a local model (`SentenceTransformer("all-MiniLM-L6-v2").encode(texts).tolist()`) or a hosted
-embeddings API. `ask()` retries a failed `complete` once; a second failure stops the run, and the
-cache means a rerun resumes where it stopped.
+A run takes two rounds: profile, extraction and topic names first, then the report. `embed` runs
+`BAAI/bge-small-en-v1.5` locally. To use a paid API instead, replace the body of `complete` with a real call
+(for example the Anthropic SDK's `messages.parse` with `output_format=schema`); nothing else changes.
+`ask()` adds a disk cache and one retry on top, so a rerun resumes where it stopped.
 
 ## Tests
 
@@ -152,7 +147,7 @@ field below 0.6, and the sensitivity run drops it.
 - **The target lives in the text.** The extracted `sentiment` field is close to the target by
   construction, so on full text the ladder answers only the marginal question: anything over TF-IDF +
   embeddings? The first-25-words framing is the harder test, but it is still the same reviews and target.
-- **Small sample.** 1,000 holdout rows with ~250 positives; the CIs show it. They cover holdout sampling
+- **Small sample.** This run uses 2,000 of the 5,000 sampled reviews, to keep the agent-answered extraction affordable: 400 holdout rows with 106 positives. The CIs show it. They cover holdout sampling
   only, not variation from refitting the model or re-running the LLM.
 - **Kappa covers full-text extraction only.** The first-25-words fields are not hand-validated.
 - **Feature selection is optimistic on CV.** Proposed features are kept on any positive CV lift, so the
@@ -162,9 +157,8 @@ field below 0.6, and the sensitivity run drops it.
 - **Random split, not temporal.** Reviews from the same drug and year sit on both sides of the split.
 - **Emerging topics are 12 z-tests.** At z ≥ 2 roughly one false flag in four runs is expected by chance;
   topic share is also sensitive to k and to the 2015+ volume jump in the data.
-- **Kappa needs a human.** `data/labels.csv` ships with 60 reviews and blank label columns; until they are
-  filled, `metrics.json` reports `n_labeled: 0` and the sensitivity run is skipped. 60 rows give wide
-  kappa CIs; the table shows how wide.
+- **The kappa reference is a model, not a person.** The 60 reference labels were written by Claude Sonnet as a careful annotator (see `data/LABELS.md`), and the extractions by Claude Haiku, so the kappa table measures agreement between two models, which can share blind spots. Overwrite the label columns with your own and rerun for a human check.
+- **The model answers came from Claude agents, not an API.** Same prompts and schemas an API call would get, but no sampling temperature and no billed usage, so token counts and tokens per AUC point are chars/4 estimates.
 - **The sandbox is not a security boundary.** LLM-written feature code is AST-filtered, gets stripped
   builtins and a 10 s timeout. That stops accidents, not an attacker. Run it on your own machine.
 - **Token counts are estimates** (chars/4). Use your provider's usage fields for exact cost.

@@ -1,8 +1,13 @@
 """The only file that talks to an LLM.
 
-Wire `complete` and `embed` to your provider (see README "Wiring llm.py").
-Everything else in the repo calls `ask` / `embed_all`, which add a disk cache,
-one retry, and call/token counting on top of your two functions.
+How it is wired (no API key, no fine-tuning anywhere):
+  complete  record-and-replay through bridge.py. Answers come from Claude Sonnet / Haiku running as Claude
+            Code agents; each answer is stored with the model that wrote it in .bridge/answers/. A request
+            with no stored answer is written to .bridge/pending/ and raises Pending.
+  embed     BAAI/bge-small-en-v1.5 (sentence-transformers, runs locally, off the shelf).
+To use a paid API instead, replace `complete`/`embed` with real calls; nothing else changes.
+Everything else in the repo calls `ask` / `embed_all`, which add a disk cache, one retry, and
+call/token counting on top of these two functions.
 """
 import hashlib
 import json
@@ -10,20 +15,50 @@ from pathlib import Path
 
 import numpy as np
 
+from bridge import ANSWERS, PENDING
+
+EMBED_MODEL = "BAAI/bge-small-en-v1.5"
+COMPLETE_MODEL = "Claude Sonnet / Haiku via Claude Code agents (record-and-replay; see bridge.py)"
+
 # Fill these in for your model to get dollar estimates in metrics.json (USD per 1M tokens).
 PRICE_IN_PER_MTOK = None
 PRICE_OUT_PER_MTOK = None
 PRICE_EMBED_PER_MTOK = None
 
+MISSES = set()  # requests this run needed but found no stored answer for
+
+
+class Pending(Exception):
+    """No stored answer for this request yet; it has been written to .bridge/pending/."""
+
 
 def complete(prompt, system=None, schema=None):
     """Return text, or a validated instance of `schema` (a Pydantic model class) when given."""
-    raise NotImplementedError("wire your provider here")
+    req = {"system": system, "prompt": prompt, "schema": schema.model_json_schema() if schema else None}
+    key = hashlib.sha256(json.dumps(req, sort_keys=True).encode()).hexdigest()[:24]
+    f = ANSWERS / f"{key}.json"
+    if not f.exists():
+        PENDING.mkdir(parents=True, exist_ok=True)
+        p = PENDING / f"{key}.json"
+        if not p.exists():
+            p.write_text(json.dumps({"key": key, **req}))
+        MISSES.add(key)
+        raise Pending(key)
+    out = json.loads(f.read_text())["output"]
+    if schema is None:
+        return out
+    return schema.model_validate_json(out) if isinstance(out, str) else schema.model_validate(out)
+
+
+_embedder = []
 
 
 def embed(texts):
     """Return one vector (list[float]) per input text."""
-    raise NotImplementedError("wire your provider here")
+    if not _embedder:
+        from sentence_transformers import SentenceTransformer
+        _embedder.append(SentenceTransformer(EMBED_MODEL))
+    return _embedder[0].encode(list(texts), normalize_embeddings=True, batch_size=32).tolist()
 
 
 # ---------------------------------------------------------------- plumbing below, no need to touch
@@ -65,6 +100,8 @@ def ask(prompt, system=None, schema=None):
             try:
                 out = complete(prompt, system=system, schema=schema)
                 break
+            except Pending:
+                raise
             except Exception:
                 if attempt:
                     raise
